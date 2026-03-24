@@ -1,0 +1,479 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Referencia Rapida: Markdown y Obsidian
+
+Todo lo que necesitas en un solo lugar. Usa esta pagina como referencia mientras escribes documentos Markdown o trabajas en Obsidian. Cada seccion esta organizada por categoria para que puedas saltar directamente a lo que necesitas, con la sintaxis exacta y el resultado esperado. Con el tiempo la consultaras cada vez menos, pero al principio es tu mejor aliada.
+
+<Callout type="tip" title="Consejo">
+Guarda esta pagina en tus favoritos. Con el tiempo dejaras de consultarla, pero al principio es tu mejor aliada.
+</Callout>
+
+---
+
+## Markdown: Texto
+
+Esta primera seccion cubre los elementos mas fundamentales de cualquier documento: como crear titulos que organicen el contenido, como dar enfasis al texto para guiar la atencion del lector, y como manejar el flujo de parrafos y saltos de linea.
+
+### Encabezados
+
+<SyntaxTable entries={[
+  { syntax: "# Texto", result: "<h1>Texto</h1>", description: "Encabezado nivel 1" },
+  { syntax: "## Texto", result: "<h2>Texto</h2>", description: "Encabezado nivel 2" },
+  { syntax: "### Texto", result: "<h3>Texto</h3>", description: "Encabezado nivel 3" },
+  { syntax: "#### Texto", result: "<h4>Texto</h4>", description: "Encabezado nivel 4" },
+  { syntax: "##### Texto", result: "<h5>Texto</h5>", description: "Encabezado nivel 5" },
+  { syntax: "###### Texto", result: "<h6>Texto</h6>", description: "Encabezado nivel 6" }
+]} />
+
+<Callout type="warning">
+Siempre deja un espacio despues del `#`. Sin espacio no se renderiza como encabezado.
+</Callout>
+
+### Enfasis de texto
+
+<SyntaxTable entries={[
+  { syntax: "**texto**", result: "<strong>texto</strong>", description: "Negrita" },
+  { syntax: "__texto__", result: "<strong>texto</strong>", description: "Negrita (alternativa)" },
+  { syntax: "*texto*", result: "<em>texto</em>", description: "Cursiva" },
+  { syntax: "_texto_", result: "<em>texto</em>", description: "Cursiva (alternativa)" },
+  { syntax: "***texto***", result: "<strong><em>texto</em></strong>", description: "Negrita y cursiva" },
+  { syntax: "~~texto~~", result: "<del>texto</del>", description: "Tachado" }
+]} />
+
+### Parrafos y saltos de linea
+
+<SyntaxTable entries={[
+  { syntax: "Linea en blanco entre parrafos", result: "Nuevo parrafo", description: "Separar parrafos" },
+  { syntax: "Dos espacios al final de linea", result: "<br>", description: "Salto de linea dentro del parrafo" },
+  { syntax: "<br>", result: "Salto de linea", description: "Salto de linea con HTML" }
+]} />
+
+---
+
+## Markdown: Listas
+
+Las listas son uno de los elementos que mas usaras. Markdown ofrece tres variantes: desordenadas para elementos sin jerarquia especifica, ordenadas para secuencias o pasos, y listas de tareas con checkboxes para seguimiento de pendientes. Todas soportan anidacion mediante indentacion.
+
+### Listas desordenadas
+
+<SyntaxTable entries={[
+  { syntax: "- Elemento", result: "Punto de lista", description: "Con guion (recomendado)" },
+  { syntax: "* Elemento", result: "Punto de lista", description: "Con asterisco" },
+  { syntax: "+ Elemento", result: "Punto de lista", description: "Con signo mas" }
+]} />
+
+Ejemplo de lista anidada:
+
+```markdown
+- Elemento padre
+  - Elemento hijo (2 espacios)
+    - Elemento nieto (4 espacios)
+```
+
+### Listas ordenadas
+
+<SyntaxTable entries={[
+  { syntax: "1. Primero", result: "1. Primero", description: "Numeracion manual" },
+  { syntax: "1. Primero\\n2. Segundo", result: "1. Primero 2. Segundo", description: "Numeracion secuencial" },
+  { syntax: "1. Primero\\n1. Segundo", result: "1. Primero 2. Segundo", description: "Auto-numeracion (todo con 1.)" }
+]} />
+
+Ejemplo de lista ordenada anidada:
+
+```markdown
+1. Paso principal
+   1. Sub-paso (3 espacios)
+   2. Otro sub-paso
+2. Siguiente paso
+```
+
+### Listas de tareas (checkboxes)
+
+<SyntaxTable entries={[
+  { syntax: "- [ ] Tarea pendiente", result: "Checkbox vacio", description: "Tarea sin completar" },
+  { syntax: "- [x] Tarea hecha", result: "Checkbox marcado", description: "Tarea completada" }
+]} />
+
+---
+
+## Markdown: Enlaces e Imagenes
+
+Los enlaces conectan tu documento con el mundo exterior (o con otras secciones del mismo documento), mientras que las imagenes aportan contexto visual. La sintaxis de ambos es casi identica: la unica diferencia es el signo `!` que precede a las imagenes.
+
+### Enlaces
+
+<SyntaxTable entries={[
+  { syntax: "[texto](url)", result: "<a href='url'>texto</a>", description: "Enlace en linea" },
+  { syntax: "[texto](url \"titulo\")", result: "Enlace con tooltip", description: "Enlace con titulo" },
+  { syntax: "[texto][ref]", result: "Enlace por referencia", description: "Enlace de referencia" },
+  { syntax: "[ref]: url", result: "(definicion)", description: "Definicion de referencia" },
+  { syntax: "<https://url.com>", result: "Enlace automatico", description: "URL como enlace directo" },
+  { syntax: "[texto](#seccion)", result: "Enlace interno", description: "Enlace a seccion del documento" }
+]} />
+
+Ejemplo de enlaces de referencia:
+
+```markdown
+Visita [Google][1] o [GitHub][2] para mas informacion.
+
+[1]: https://google.com "Buscador"
+[2]: https://github.com "Plataforma de codigo"
+```
+
+### Imagenes
+
+<SyntaxTable entries={[
+  { syntax: "![alt](url)", result: "<img src='url' alt='alt'>", description: "Imagen basica" },
+  { syntax: "![alt](url \"titulo\")", result: "Imagen con tooltip", description: "Imagen con titulo" },
+  { syntax: "[![alt](img)](url)", result: "Imagen clicable", description: "Imagen como enlace" }
+]} />
+
+<Callout type="info">
+El texto alternativo (alt) es obligatorio para accesibilidad. Describe brevemente que muestra la imagen.
+</Callout>
+
+---
+
+## Markdown: Codigo
+
+Markdown ofrece dos formas de incluir codigo: en linea (dentro del flujo de un parrafo) y en bloques separados con resaltado de sintaxis. El codigo en linea es ideal para mencionar nombres de funciones, variables o comandos; los bloques de codigo son para ejemplos mas extensos donde el resaltado por lenguaje facilita la lectura.
+
+### Codigo inline
+
+<SyntaxTable entries={[
+  { syntax: "`codigo`", result: "<code>codigo</code>", description: "Codigo en linea" },
+  { syntax: "``codigo con ` dentro``", result: "<code>codigo con ` dentro</code>", description: "Codigo con backtick literal" }
+]} />
+
+### Bloques de codigo
+
+Usa triple backtick para crear bloques. Agrega el nombre del lenguaje para resaltado de sintaxis:
+
+````markdown
+```python
+saludo = "Hola mundo"
+print(saludo)
+```
+````
+
+Lenguajes comunes para resaltado:
+
+<CommandTable commands={[
+  { command: "python", description: "Python" },
+  { command: "r", description: "R (estadistica y datos)" },
+  { command: "bash / shell", description: "Terminal / Shell" },
+  { command: "html", description: "HTML" },
+  { command: "sql", description: "SQL" },
+  { command: "json", description: "JSON" },
+  { command: "markdown / md", description: "Markdown" },
+  { command: "yaml", description: "YAML" },
+  { command: "text / plaintext", description: "Texto sin resaltado" }
+]} />
+
+---
+
+## Markdown: Tablas
+
+Las tablas permiten presentar datos en filas y columnas con una sintaxis relativamente simple. El elemento clave es la fila de separacion (con guiones y pipes) entre el encabezado y el cuerpo, que ademas controla la alineacion de cada columna.
+
+### Sintaxis basica
+
+```markdown
+| Encabezado 1 | Encabezado 2 | Encabezado 3 |
+|--------------|--------------|--------------|
+| Celda 1      | Celda 2      | Celda 3      |
+| Celda 4      | Celda 5      | Celda 6      |
+```
+
+### Alineacion de columnas
+
+<SyntaxTable entries={[
+  { syntax: "|:---|", result: "Texto a la izquierda", description: "Alineacion izquierda (default)" },
+  { syntax: "|:---:|", result: "Texto centrado", description: "Alineacion centrada" },
+  { syntax: "|---:|", result: "Texto a la derecha", description: "Alineacion derecha" }
+]} />
+
+Ejemplo completo:
+
+```markdown
+| Producto | Precio  | Stock |
+|:---------|:-------:|------:|
+| Teclado  | 49.99€  |    15 |
+| Raton    | 29.99€  |    42 |
+| Monitor  | 299.99€ |     8 |
+```
+
+<Callout type="tip">
+Puedes usar formato dentro de las celdas: `**negrita**`, `*cursiva*`, `` `codigo` `` y `[enlaces](url)`.
+</Callout>
+
+---
+
+## Markdown: Citas
+
+Las citas (blockquotes) sirven tanto para citar fuentes externas como para resaltar informacion importante dentro de un documento. Se pueden anidar, extender a varias lineas, y combinar con cualquier otro formato de Markdown en su interior.
+
+<SyntaxTable entries={[
+  { syntax: "> Texto", result: "Bloque de cita", description: "Cita simple" },
+  { syntax: "> Linea 1\\n> Linea 2", result: "Cita multilinea", description: "Cita de varias lineas" },
+  { syntax: "> Cita\\n>> Anidada", result: "Cita dentro de cita", description: "Cita anidada" }
+]} />
+
+Ejemplo con formato enriquecido:
+
+```markdown
+> **Nota importante:**
+>
+> Esta cita contiene:
+> - Una lista
+> - Con `codigo`
+> - Y un [enlace](https://ejemplo.com)
+>
+> > Y una cita anidada dentro.
+```
+
+---
+
+## Markdown: Lineas Horizontales
+
+Las lineas horizontales crean una separacion visual entre secciones de un documento. Las tres variantes producen el mismo resultado; elige la que prefieras y mantente consistente a lo largo de tu documento.
+
+<SyntaxTable entries={[
+  { syntax: "---", result: "<hr>", description: "Con guiones (3 minimo)" },
+  { syntax: "***", result: "<hr>", description: "Con asteriscos (3 minimo)" },
+  { syntax: "___", result: "<hr>", description: "Con guiones bajos (3 minimo)" }
+]} />
+
+<Callout type="warning">
+Deja siempre una linea en blanco antes y despues de la linea horizontal para evitar que se interprete como encabezado.
+</Callout>
+
+---
+
+## Markdown: Caracteres Escapados
+
+Cuando necesitas mostrar literalmente un caracter que Markdown usa en su sintaxis, antepon una barra invertida (`\`). Esta tabla recoge todos los caracteres que puedes necesitar escapar.
+
+<SyntaxTable entries={[
+  { syntax: "\\*", result: "*", description: "Asterisco literal" },
+  { syntax: "\\_", result: "_", description: "Guion bajo literal" },
+  { syntax: "\\#", result: "#", description: "Almohadilla literal" },
+  { syntax: "\\-", result: "-", description: "Guion literal" },
+  { syntax: "\\.", result: ".", description: "Punto literal" },
+  { syntax: "\\!", result: "!", description: "Exclamacion literal" },
+  { syntax: "\\[", result: "[", description: "Corchete abierto literal" },
+  { syntax: "\\]", result: "]", description: "Corchete cerrado literal" },
+  { syntax: "\\(", result: "(", description: "Parentesis abierto literal" },
+  { syntax: "\\)", result: ")", description: "Parentesis cerrado literal" },
+  { syntax: "\\|", result: "|", description: "Pipe literal" },
+  { syntax: "\\`", result: "`", description: "Backtick literal" },
+  { syntax: "\\\\", result: "\\", description: "Barra invertida literal" }
+]} />
+
+---
+
+## Obsidian: Wikilinks
+
+Los wikilinks son la forma nativa de Obsidian para enlazar notas dentro del vault. Son mas rapidos de escribir que los enlaces Markdown tradicionales, se autocompletanm, y lo mas importante: se actualizan automaticamente cuando renombras una nota. Usa wikilinks para todo lo que vive dentro de tu vault y reserva los enlaces Markdown para URLs externas.
+
+<SyntaxTable entries={[
+  { syntax: "[[nota]]", result: "Enlace a nota", description: "Wikilink basico" },
+  { syntax: "[[nota|alias]]", result: "Enlace con texto personalizado", description: "Wikilink con alias" },
+  { syntax: "[[nota#seccion]]", result: "Enlace a seccion especifica", description: "Wikilink a encabezado" },
+  { syntax: "[[nota#seccion|alias]]", result: "Enlace a seccion con alias", description: "Wikilink a encabezado con alias" }
+]} />
+
+Ejemplo de uso:
+
+```markdown
+Estoy aprendiendo [[Python]].
+Tambien me interesa [[JavaScript|JS]] para el frontend.
+Lee la seccion de [[Python#Instalacion]] para comenzar.
+```
+
+<Callout type="tip" title="Cuando usar cada tipo de enlace">
+Usa wikilinks (`[[nota]]`) para notas internas del vault. Usa enlaces Markdown (`[texto](url)`) para URLs externas a sitios web.
+</Callout>
+
+---
+
+## Obsidian: Embeds
+
+Los embeds van un paso mas alla de los wikilinks: en lugar de simplemente enlazar a otra nota, incrustan su contenido directamente dentro de la nota actual. Esto es extremadamente util para dashboards, notas indice, o cualquier situacion donde quieras ver informacion de multiples fuentes en un solo lugar sin duplicar contenido.
+
+<SyntaxTable entries={[
+  { syntax: "![[nota]]", result: "Contenido completo de la nota incrustado", description: "Embed de nota completa" },
+  { syntax: "![[nota#seccion]]", result: "Seccion especifica incrustada", description: "Embed de seccion" },
+  { syntax: "![[imagen.png]]", result: "Imagen del vault incrustada", description: "Embed de imagen" },
+  { syntax: "![[imagen.png|300]]", result: "Imagen con ancho personalizado", description: "Embed de imagen con tamano" },
+  { syntax: "![[audio.mp3]]", result: "Reproductor de audio", description: "Embed de audio" },
+  { syntax: "![[video.mp4]]", result: "Reproductor de video", description: "Embed de video" }
+]} />
+
+Ejemplo de uso:
+
+```markdown
+## Resumen del proyecto
+
+Aqui incrustamos las tareas pendientes del proyecto:
+
+![[proyecto-web#Tareas pendientes]]
+
+Y esta es la referencia visual:
+
+![[diagrama-arquitectura.png|500]]
+```
+
+---
+
+## Obsidian: Tags
+
+Los tags ofrecen una forma flexible de clasificar y filtrar notas que complementa (y a menudo supera) la organizacion por carpetas. A diferencia de las carpetas, una nota puede tener multiples tags, y los tags jerarquicos permiten crear taxonomias tan detalladas como necesites sin mover archivos de un lugar a otro.
+
+<SyntaxTable entries={[
+  { syntax: "#tag", result: "Tag simple", description: "Tag basico en cualquier parte de la nota" },
+  { syntax: "#tag/subtag", result: "Tag jerarquico", description: "Tag con subcategoria" },
+  { syntax: "#tag/subtag/sub2", result: "Tag multinivel", description: "Tag con multiples niveles" }
+]} />
+
+Ejemplo de tags jerarquicos:
+
+```markdown
+#proyecto/activo
+#proyecto/completado
+#area/trabajo
+#area/personal
+#recurso/libro
+#recurso/video
+#recurso/curso
+```
+
+<Callout type="info">
+Los tags tambien se pueden poner en el frontmatter YAML. Busca notas por tag con el panel de busqueda: escribe `tag:#nombre-del-tag`.
+</Callout>
+
+---
+
+## Obsidian: Propiedades / Frontmatter YAML
+
+Las propiedades (frontmatter YAML) agregan metadatos estructurados a las notas: fecha de creacion, estado, autor, tags, o cualquier campo personalizado que necesites. Este bloque debe ir al inicio exacto del archivo, delimitado por tres guiones (`---`). Obsidian lee estas propiedades y las muestra en un panel dedicado, haciendo que tus notas sean buscables y filtrables por cualquier criterio que definas.
+
+```markdown
+---
+titulo: Nombre de la nota
+fecha: 2026-03-24
+tags:
+  - etiqueta1
+  - etiqueta2
+estado: borrador
+autor: Tu nombre
+---
+
+# Contenido de la nota aqui
+```
+
+<SyntaxTable entries={[
+  { syntax: "---", result: "Delimitador de frontmatter", description: "Abre y cierra el bloque YAML (debe estar al inicio del archivo)" },
+  { syntax: "clave: valor", result: "Propiedad de texto", description: "Propiedad simple" },
+  { syntax: "fecha: 2026-03-24", result: "Propiedad de fecha", description: "Formato YYYY-MM-DD" },
+  { syntax: "tags:\\n  - tag1\\n  - tag2", result: "Lista de tags", description: "Tags como lista YAML" },
+  { syntax: "tags: [tag1, tag2]", result: "Lista de tags", description: "Tags en formato inline" },
+  { syntax: "borrador: true", result: "Propiedad booleana", description: "Valor verdadero/falso" }
+]} />
+
+<Callout type="warning">
+El bloque YAML debe estar al inicio del archivo y cerrarse con `---`. Si olvidas cerrarlo, la nota se rompe. No dejes lineas en blanco dentro del bloque YAML.
+</Callout>
+
+---
+
+## Obsidian: Atajos de Teclado Esenciales
+
+Estos son los atajos que mas usaras en tu flujo de trabajo diario con Obsidian. No es necesario memorizarlos todos de una vez; empieza con los tres o cuatro que mas necesites y ve incorporando el resto a medida que te sientas comodo.
+
+<CommandTable commands={[
+  { command: "Ctrl + O", description: "Abrir nota rapidamente (Quick Open)" },
+  { command: "Ctrl + P", description: "Abrir paleta de comandos" },
+  { command: "Ctrl + N", description: "Crear nota nueva" },
+  { command: "Ctrl + E", description: "Alternar entre modo edicion y vista previa" },
+  { command: "Ctrl + Click", description: "Seguir un enlace o wikilink" },
+  { command: "Ctrl + G", description: "Abrir graph view (vista de grafo)" },
+  { command: "Ctrl + Shift + F", description: "Buscar en todo el vault" },
+  { command: "Ctrl + T", description: "Insertar template (si esta configurado)" },
+  { command: "Ctrl + ,", description: "Abrir ajustes de Obsidian" },
+  { command: "Ctrl + W", description: "Cerrar la nota actual" },
+  { command: "Ctrl + [", description: "Navegar atras (nota anterior)" },
+  { command: "Ctrl + ]", description: "Navegar adelante (nota siguiente)" },
+  { command: "Ctrl + Shift + I", description: "Abrir herramientas de desarrollo" },
+  { command: "F2", description: "Renombrar la nota actual (actualiza todos los wikilinks)" }
+]} />
+
+<Callout type="info" title="Personaliza tus atajos">
+Ve a Ajustes > Atajos de teclado para ver y personalizar todos los atajos disponibles. Puedes cambiar cualquier combinacion a tu gusto.
+</Callout>
+
+---
+
+## Guia Rapida para Copiar y Pegar
+
+Estas dos secciones son plantillas listas para copiar y pegar cuando necesites un recordatorio rapido de la sintaxis sin buscar en el resto de la pagina.
+
+### Markdown esencial
+
+```markdown
+# Encabezado 1
+## Encabezado 2
+### Encabezado 3
+
+**negrita** *cursiva* ~~tachado~~ ***negrita cursiva***
+
+- Lista desordenada
+  - Anidada
+
+1. Lista ordenada
+   1. Anidada
+
+- [ ] Tarea pendiente
+- [x] Tarea completada
+
+[enlace](url) ![imagen](url)
+
+`codigo inline`
+
+> Cita
+
+---
+
+| Col 1 | Col 2 |
+|-------|-------|
+| A     | B     |
+```
+
+### Obsidian esencial
+
+```markdown
+---
+titulo: Mi nota
+fecha: 2026-03-24
+tags:
+  - ejemplo
+---
+
+# Mi nota
+
+Enlace interno: [[otra-nota]]
+Enlace con alias: [[otra-nota|texto visible]]
+Enlace a seccion: [[otra-nota#Seccion]]
+
+Embed de nota: ![[otra-nota]]
+Embed de seccion: ![[otra-nota#Seccion]]
+Embed de imagen: ![[foto.png]]
+
+Tags: #tema #tema/subtema
+```
+
+<Callout type="tip" title="Para recordar">
+En Markdown, los elementos mas usados son: encabezados, enfasis, listas, enlaces y bloques de codigo. En Obsidian, domina primero los wikilinks, backlinks y tags. El resto consultalo aqui cuando lo necesites.
+</Callout>

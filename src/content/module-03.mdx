@@ -1,0 +1,405 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+
+# Modulo 3: Formato de texto basico
+
+## Encabezados
+
+Los encabezados definen la estructura y jerarquia de tu documento. Markdown ofrece
+6 niveles de encabezados, representados por el simbolo `#`.
+
+```markdown
+# Encabezado nivel 1
+## Encabezado nivel 2
+### Encabezado nivel 3
+#### Encabezado nivel 4
+##### Encabezado nivel 5
+###### Encabezado nivel 6
+```
+
+<SyntaxTable entries={[
+  { syntax: "# Texto", result: "<h1>Texto</h1>", description: "Titulo principal. Solo uno por documento" },
+  { syntax: "## Texto", result: "<h2>Texto</h2>", description: "Seccion principal" },
+  { syntax: "### Texto", result: "<h3>Texto</h3>", description: "Subseccion" },
+  { syntax: "#### Texto", result: "<h4>Texto</h4>", description: "Subseccion de tercer nivel" },
+  { syntax: "##### Texto", result: "<h5>Texto</h5>", description: "Raramente usado" },
+  { syntax: "###### Texto", result: "<h6>Texto</h6>", description: "Nivel mas bajo disponible" }
+]} />
+
+### Reglas importantes para encabezados
+
+Hay algunas reglas que debes tener en cuenta para que tus encabezados funcionen correctamente. La primera y mas basica es que **siempre debes dejar un espacio** entre el `#` y el texto. Sin ese espacio, Markdown no reconoce la linea como encabezado:
+
+```markdown
+# Correcto
+#Incorrecto
+```
+
+Tambien es importante que **respetes la jerarquia** y no saltes niveles. Si tienes un `#` seguido de un `##`, el siguiente nivel deberia ser `###`, no `####`. Saltarte niveles confunde tanto a los lectores como a las herramientas de accesibilidad:
+
+```markdown
+# Titulo
+## Seccion
+### Subseccion (correcto: sigue la jerarquia)
+
+# Titulo
+#### Subseccion (incorrecto: saltaste ## y ###)
+```
+
+Ademas, procura **usar un solo `#`** por documento para el titulo principal. Esto le da a tu documento un punto de entrada claro y una estructura coherente. Por ultimo, **deja siempre una linea en blanco** antes y despues de cada encabezado para que el texto respire y Markdown pueda interpretar todo sin ambiguedad:
+
+```markdown
+Texto del parrafo anterior.
+
+## Mi seccion
+
+Texto del parrafo siguiente.
+```
+
+<Callout type="tip" title="Sintaxis alternativa para h1 y h2">
+Existe otra forma de escribir los dos primeros niveles de encabezados:
+
+```markdown
+Titulo nivel 1
+===============
+
+Titulo nivel 2
+---------------
+```
+
+Esta sintaxis se llama "Setext" y es menos comun. Recomendamos usar siempre
+la sintaxis con `#` (llamada "ATX") por consistencia.
+</Callout>
+
+---
+
+## Parrafos y saltos de linea
+
+### Parrafos
+
+En Markdown, los parrafos se separan con **una linea en blanco**:
+
+```markdown
+Este es el primer parrafo. Puede tener
+varias lineas seguidas y Markdown las
+une en un solo parrafo.
+
+Este es el segundo parrafo. La linea en
+blanco entre ambos es lo que los separa.
+```
+
+Si no dejas la linea en blanco, Markdown une todo en un solo parrafo:
+
+```markdown
+Esta linea
+y esta otra linea
+se renderizan como un solo parrafo continuo.
+```
+
+### Saltos de linea (line breaks)
+
+A veces quieres un salto de linea dentro del mismo parrafo sin crear un parrafo
+nuevo. Hay dos formas:
+
+**Metodo 1: Dos espacios al final de la linea**
+
+```markdown
+Primera linea
+Segunda linea (hay 2 espacios invisibles al final de la linea anterior)
+```
+
+**Metodo 2: Etiqueta HTML `<br>`**
+
+```markdown
+Primera linea<br>
+Segunda linea
+```
+
+<Callout type="warning" title="Los dos espacios son invisibles">
+El metodo de los dos espacios es la forma clasica, pero tiene un problema:
+los espacios al final de una linea son invisibles. Muchos linters y editores
+los eliminan automaticamente. Por eso, algunos prefieren usar `<br>` que es
+explicito y visible.
+</Callout>
+
+La siguiente tabla resume las formas de controlar parrafos y saltos de linea:
+
+<SyntaxTable entries={[
+  { syntax: "Linea en blanco entre texto", result: "Nuevo parrafo (<p>)", description: "Separa parrafos con una linea vacia" },
+  { syntax: "Dos espacios al final", result: "Salto de linea (<br>)", description: "Salto de linea dentro del mismo parrafo" },
+  { syntax: "<br>", result: "Salto de linea (<br>)", description: "Alternativa explicita al doble espacio" }
+]} />
+
+---
+
+## Negrita
+
+Para poner texto en negrita, envuelvelo con **dos asteriscos** o **dos guiones bajos**:
+
+```markdown
+**Este texto esta en negrita**
+__Este tambien esta en negrita__
+```
+
+Ambas formas producen el mismo resultado. La convencion mas comun es usar
+asteriscos dobles (`**`).
+
+<SyntaxTable entries={[
+  { syntax: "**texto**", result: "<strong>texto</strong>", description: "Negrita con asteriscos (recomendado)" },
+  { syntax: "__texto__", result: "<strong>texto</strong>", description: "Negrita con guiones bajos" }
+]} />
+
+### Negrita dentro de una palabra
+
+Hay un detalle que vale la pena conocer: los asteriscos funcionan a mitad de una palabra, pero los guiones bajos no. Esto es porque Markdown trata los guiones bajos de forma especial cuando estan pegados a letras, para evitar conflictos con nombres de variables o archivos que usan guiones bajos. Los asteriscos, en cambio, siempre se interpretan como formato:
+
+```markdown
+Un texto in**crei**ble    (funciona: increiblmente en negrita parcial)
+Un texto in__crei__ble    (no funciona correctamente)
+```
+
+<Callout type="tip" title="Recomendacion">
+Usa siempre `**asteriscos**` para negrita. Es la convencion mas universal
+y funciona en todos los contextos, incluso dentro de palabras.
+</Callout>
+
+---
+
+## Cursiva
+
+Para cursiva, usa **un asterisco** o **un guion bajo**:
+
+```markdown
+*Este texto esta en cursiva*
+_Este tambien esta en cursiva_
+```
+
+<SyntaxTable entries={[
+  { syntax: "*texto*", result: "<em>texto</em>", description: "Cursiva con asteriscos (recomendado)" },
+  { syntax: "_texto_", result: "<em>texto</em>", description: "Cursiva con guion bajo" }
+]} />
+
+Al igual que con la negrita, los asteriscos son mas fiables dentro de palabras. La razon es la misma: los guiones bajos pueden confundir al procesador cuando aparecen en medio de una palabra, mientras que los asteriscos siempre se interpretan correctamente:
+
+```markdown
+Un texto in*crei*ble    (funciona)
+Un texto in_crei_ble    (puede no funcionar)
+```
+
+---
+
+## Tachado
+
+Para tachar texto, envuelvelo con **dos virgulillas** (`~~`):
+
+```markdown
+~~Este texto esta tachado~~
+```
+
+<SyntaxTable entries={[
+  { syntax: "~~texto~~", result: "<del>texto</del>", description: "Texto tachado (strikethrough)" }
+]} />
+
+El tachado es especialmente util para indicar correcciones o cambios dentro de un documento, de modo que el lector pueda ver que se modifico:
+
+```markdown
+El precio es ~~$50~~ $35 con descuento.
+```
+
+<Callout type="info" title="Soporte del tachado">
+El tachado con `~~` no es parte del Markdown original de John Gruber. Es una
+extension de **GitHub Flavored Markdown (GFM)** que se ha vuelto estandar en
+la mayoria de procesadores modernos.
+</Callout>
+
+---
+
+## Combinaciones de formato
+
+Puedes combinar negrita, cursiva y tachado para lograr exactamente el enfasis que necesitas.
+
+### Negrita + cursiva
+
+La forma mas directa de combinar negrita y cursiva es usar **tres asteriscos**:
+
+```markdown
+***Este texto esta en negrita y cursiva***
+```
+
+Tambien puedes anidar formatos cuando solo quieres que una parte del texto tenga el formato combinado:
+
+```markdown
+**Texto en negrita con _una palabra en cursiva_ dentro**
+*Texto en cursiva con **una palabra en negrita** dentro*
+```
+
+### Todas las combinaciones
+
+La siguiente tabla muestra todas las combinaciones posibles. No necesitas memorizarlas ahora; vuelve a consultarla cuando la necesites:
+
+<SyntaxTable entries={[
+  { syntax: "***texto***", result: "<strong><em>texto</em></strong>", description: "Negrita + cursiva" },
+  { syntax: "**texto _cursiva_**", result: "Mezcla de formatos", description: "Negrita con cursiva parcial" },
+  { syntax: "~~**texto**~~", result: "<del><strong>texto</strong></del>", description: "Tachado + negrita" },
+  { syntax: "~~*texto*~~", result: "<del><em>texto</em></del>", description: "Tachado + cursiva" },
+  { syntax: "~~***texto***~~", result: "<del><strong><em>texto</em></strong></del>", description: "Tachado + negrita + cursiva" }
+]} />
+
+### Ejemplo practico
+
+Veamos un ejemplo que combina varios formatos en un contexto realista:
+
+```markdown
+La fecha limite es el ~~15 de marzo~~ **20 de marzo**.
+Recuerda que es ***muy importante*** entregar a tiempo.
+El formato del documento debe ser *profesional* y **claro**.
+```
+
+<Callout type="warning" title="No abuses del formato">
+Usar demasiado formato (todo en negrita, mezclas excesivas) hace que el texto
+sea dificil de leer. Usa el formato con intencion: negrita para lo importante,
+cursiva para enfasis sutil, tachado para correcciones.
+</Callout>
+
+---
+
+## Lineas horizontales
+
+Las lineas horizontales crean una separacion visual entre secciones. Se crean
+con tres o mas de estos caracteres:
+
+```markdown
+---
+***
+___
+```
+
+Las tres formas producen el mismo resultado: una linea horizontal (`<hr>`).
+
+<SyntaxTable entries={[
+  { syntax: "---", result: "<hr>", description: "Linea horizontal con guiones (mas comun)" },
+  { syntax: "***", result: "<hr>", description: "Linea horizontal con asteriscos" },
+  { syntax: "___", result: "<hr>", description: "Linea horizontal con guiones bajos" }
+]} />
+
+### Reglas para lineas horizontales
+
+Las lineas horizontales deben estar en su propia linea, sin otro contenido a los lados. Ademas, es muy importante que dejes una linea en blanco antes y despues de la linea horizontal, especialmente antes. Esto es porque si escribes `---` justo debajo de un texto sin linea en blanco, Markdown puede interpretarlo como un encabezado nivel 2 en formato Setext en lugar de una linea divisoria:
+
+```markdown
+Fin de la seccion anterior.
+
+---
+
+Inicio de la nueva seccion.
+```
+
+<Callout type="warning" title="Cuidado con los guiones">
+Si escribes `---` justo debajo de un texto sin linea en blanco, Markdown puede
+interpretarlo como un encabezado nivel 2 en formato Setext:
+
+```markdown
+Esto se convierte en encabezado
+---
+```
+
+Siempre deja una linea en blanco antes de `---`.
+</Callout>
+
+---
+
+## Texto literal y caracteres especiales
+
+A veces necesitas mostrar caracteres que Markdown interpretaria como formato.
+Para esto, usa la barra invertida (`\`) como caracter de escape:
+
+```markdown
+\*Este texto no esta en cursiva\*
+\# Esto no es un encabezado
+\- Esto no es una lista
+```
+
+### Caracteres que puedes escapar
+
+```markdown
+\   barra invertida
+*   asterisco
+_   guion bajo
+#   almohadilla
++   signo mas
+-   guion
+.   punto
+!   exclamacion
+|   barra vertical
+~   virgulilla
+`   acento grave
+```
+
+<SyntaxTable entries={[
+  { syntax: "\\*texto\\*", result: "*texto*", description: "Muestra asteriscos literales" },
+  { syntax: "\\# texto", result: "# texto", description: "Muestra almohadilla literal" },
+  { syntax: "\\~~texto\\~~", result: "~~texto~~", description: "Muestra virgulillas literales" }
+]} />
+
+---
+
+## Resumen del modulo
+
+| Formato | Sintaxis | Ejemplo renderizado |
+|---|---|---|
+| Encabezado | `# a ######` | Titulos de distintos niveles |
+| Negrita | `**texto**` | **texto** |
+| Cursiva | `*texto*` | *texto* |
+| Tachado | `~~texto~~` | ~~texto~~ |
+| Negrita + cursiva | `***texto***` | ***texto*** |
+| Linea horizontal | `---` | Linea divisoria |
+| Escape | `\*` | Caracter literal |
+
+---
+
+## Mini ejercicio
+
+Crea un archivo llamado `presentacion.md` con tu presentacion personal usando
+todo el formato que aprendiste en este modulo. Debe incluir:
+
+1. **Un titulo** con tu nombre (encabezado nivel 1).
+2. **Una seccion "Sobre mi"** (encabezado nivel 2) con un parrafo que use
+   **negrita** para tu profesion y *cursiva* para un dato curioso.
+3. **Una seccion "Experiencia"** (encabezado nivel 2) con al menos una
+   correccion usando ~~tachado~~.
+4. **Una frase destacada** usando ***negrita y cursiva*** combinadas.
+5. **Lineas horizontales** separando las secciones principales.
+6. Al menos **un caracter escapado** (por ejemplo, mostrando un asterisco
+   literal).
+
+### Ejemplo de estructura esperada
+
+```markdown
+# Maria Lopez
+
+---
+
+## Sobre mi
+
+Soy **disenadora grafica** con 5 anios de experiencia.
+Un dato curioso: *tengo 3 gatos que se llaman como lenguajes
+de programacion*.
+
+---
+
+## Experiencia
+
+Trabajo actualmente en ~~una startup~~ una empresa de tecnologia
+con presencia en 10 paises.
+
+***Me apasiona crear interfaces que la gente disfrute usar.***
+
+---
+
+Para escribir un asterisco literal en Markdown, uso: \*
+```
+
+<Callout type="tip" title="Practica el flujo completo">
+Recuerda usar la vista previa lado a lado (`Ctrl+K V`) mientras escribes.
+Esto te ayudara a verificar que el formato se aplica correctamente.
+</Callout>

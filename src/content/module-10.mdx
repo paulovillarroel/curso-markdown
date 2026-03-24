@@ -1,0 +1,399 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Modulo 10: Organizacion del vault
+
+Ya sabes crear notas, enlazarlas y navegar las conexiones. Ahora viene la pregunta inevitable: **como organizo todo esto?** En este modulo exploramos las tres herramientas de organizacion de Obsidian (carpetas, tags y enlaces), configuramos plantillas y establecemos un flujo de trabajo sostenible.
+
+---
+
+## 1. Carpetas vs tags vs links
+
+Obsidian te da tres formas de organizar tus notas, y cada una tiene su personalidad. La tabla siguiente resume sus fortalezas, pero lo que importa es entender cuando usar cada una.
+
+| Metodo | Fortaleza | Debilidad | Mejor para |
+|---|---|---|---|
+| **Carpetas** | Estructura visual clara | Una nota solo puede estar en una carpeta | Separar areas grandes (personal/trabajo) |
+| **Tags** | Una nota puede tener multiples tags | No hay jerarquia visual en el explorador | Clasificar notas por tipo o estado |
+| **Links** | Conexiones organicas y contextuales | Requieren disciplina para mantener | Relacionar ideas entre si |
+
+Piensa en las **carpetas** como las habitaciones de una casa: cada nota vive en una habitacion, y eso funciona bien para separar areas amplias como "personal" y "trabajo". Los **tags**, en cambio, son como etiquetas de colores que puedes pegar en cualquier nota sin importar en que carpeta este; una nota puede ser al mismo tiempo `#tutorial`, `#python` y `#borrador`. Y los **links** son los hilos invisibles que conectan ideas relacionadas: no organizan visualmente, pero crean la red de significado que hace a Obsidian tan poderoso.
+
+<Callout type="tip" title="No elijas solo uno">
+Los tres metodos se complementan. La mayoria de los usuarios experimentados usan carpetas para la organizacion general, tags para la clasificacion y enlaces para las conexiones de conocimiento.
+</Callout>
+
+---
+
+## 2. Estructura de carpetas recomendada
+
+No existe la estructura perfecta, pero esta es un buen punto de partida:
+
+```markdown
+mi-cerebro/
+├── inbox/          -- Notas rapidas, sin procesar
+├── notas/          -- Notas permanentes y elaboradas
+├── proyectos/      -- Notas de proyectos activos
+├── recursos/       -- Referencias, articulos, libros
+├── plantillas/     -- Templates para notas recurrentes
+└── archivo/        -- Proyectos terminados, notas inactivas
+```
+
+La idea detras de esta estructura es tener un flujo natural para tus notas. El **inbox** es tu bandeja de entrada: cuando no sepas donde va algo, va ahi. Periodicamente lo revisas y mueves las notas a su lugar definitivo. Las **notas** son las que forman tu red de conocimiento, las ideas elaboradas y permanentes que puedes subdividir en subcarpetas como `notas/programacion/` o `notas/finanzas/` a medida que crecen. La carpeta de **proyectos** alberga la planificacion y avances de lo que estas trabajando activamente, y cuando un proyecto termina, lo mueves al **archivo** para mantener limpio el espacio de trabajo sin perder nada. Los **recursos** son material de referencia externo (resumenes de libros, articulos, cursos), y las **plantillas** guardan los templates para notas recurrentes, que veremos mas adelante.
+
+<Callout type="warning" title="No sobre-organices">
+Resiste la tentacion de crear 20 carpetas desde el inicio. Empieza con pocas y crea nuevas solo cuando sientas la necesidad real. Una estructura que crece organicamente es mejor que una estructura rigida que no usas.
+</Callout>
+
+---
+
+## 3. Tags: clasificar sin encerrar
+
+Si las carpetas son habitaciones donde vive cada nota, los tags son etiquetas de colores que puedes pegar libremente. Y esa diferencia importa mucho: una nota solo puede vivir en una carpeta, pero puede tener tantos tags como necesites.
+
+Esto resuelve un problema fundamental de la organizacion del conocimiento. Imagina una nota sobre "como usar pandas para analizar datos de salud". Esa nota es sobre programacion, pero tambien sobre ciencia de datos y sobre salud. En un sistema de carpetas, tienes que elegir una. Con tags, le pones `#programacion`, `#ciencia-de-datos` y `#salud`, y la nota aparece en las tres busquedas.
+
+Los tags tambien son ideales para clasificar notas por **estado** (`#borrador`, `#revisado`, `#terminado`), por **tipo** (`#tutorial`, `#resumen`, `#idea`) o por **prioridad** (`#urgente`, `#algun-dia`). Esta clasificacion cruzada es lo que hace a los tags tan poderosos: te permiten ver tu vault desde multiples perspectivas sin mover ningun archivo.
+
+En Obsidian, el panel de **Tags view** (un core plugin que deberias tener activado) te muestra todos los tags de tu vault organizados alfabeticamente con el numero de notas que tiene cada uno. Hacer clic en un tag filtra instantaneamente todas las notas que lo usan. Tambien puedes combinar tags con la busqueda avanzada, como veremos mas adelante.
+
+### Sintaxis basica
+
+```markdown
+# Mi nota sobre Python
+
+#programacion #python #tutorial
+
+Python es un lenguaje interpretado de proposito general...
+```
+
+### Tags anidados
+
+Obsidian soporta tags jerarquicos usando `/`, lo cual te permite crear categorias con subcategorias:
+
+```markdown
+#programacion/python
+#programacion/javascript
+#estado/borrador
+#estado/terminado
+#tipo/tutorial
+#tipo/resumen
+```
+
+Lo interesante es que si filtras por `#programacion`, veras todas las notas que tengan cualquier subtag como `#programacion/python`, `#programacion/javascript`, etc. Esto te da la flexibilidad de buscar de forma amplia o especifica segun lo necesites.
+
+### Donde colocar los tags
+
+Puedes colocar tags directamente **en el cuerpo de la nota** (inline):
+
+```markdown
+#productividad #enfoque #habitos
+```
+
+O bien **en las propiedades (frontmatter)**, que es la forma mas estructurada:
+
+```markdown
+---
+tags: [productividad, enfoque, habitos]
+---
+```
+
+Ambas formas funcionan igual para la busqueda y el filtrado. El panel de tags (core plugin **Tags view**) muestra todos los tags de tu vault con el conteo de notas. Haz clic en un tag para filtrar.
+
+<SyntaxTable entries={[
+  { syntax: "Carpetas", result: "Una nota = una carpeta", description: "Usa para separaciones exclusivas (personal vs trabajo)" },
+  { syntax: "Tags", result: "Una nota = multiples tags", description: "Usa para clasificaciones cruzadas (tipo, estado, tema)" }
+]} />
+
+<Callout type="info" title="Reglas y convenciones de tags">
+Los tags pueden contener letras, numeros, guiones (`-`), guiones bajos (`_`) y barras (`/`), pero deben incluir al menos un caracter no numerico (es decir, `#2025` no es valido, pero `#y2025` si). No pueden tener espacios, asi que para tags de varias palabras usa convenciones como `#kebab-case`, `#snake_case` o `#camelCase`. Elige una y mantenla en todo tu vault.
+</Callout>
+
+### Tags y el graph view
+
+Algo que vale la pena mencionar es como los tags se integran con el mapa visual de nodos que vimos en el modulo anterior. En el graph view puedes crear **grupos de colores basados en tags**: por ejemplo, todas las notas con `#proyecto` se ven en verde, las de `#concepto` en azul y las de `#referencia` en amarillo. Esto transforma el grafo en un mapa tematico donde puedes identificar visualmente que tipo de contenido predomina, que areas estan mas desarrolladas y donde hay huecos. Sin tags, el grafo es una marana gris; con tags bien aplicados, se convierte en un panorama coloreado de tu conocimiento.
+
+---
+
+## 4. Propiedades (YAML frontmatter)
+
+Las **propiedades** son metadatos al inicio de la nota usando YAML frontmatter. En Obsidian se muestran en un panel visual y son buscables, lo que las convierte en una forma poderosa de agregar informacion estructurada a tus notas sin que interfiera con el contenido.
+
+```markdown
+---
+tags:
+  - concepto
+  - programacion
+fecha: 2025-01-15
+estado: borrador
+autor: Tu nombre
+relacionado: "[[otra-nota]]"
+---
+
+# El contenido de la nota empieza aqui
+```
+
+Obsidian soporta varios tipos de valores en las propiedades: texto, listas, numeros, fechas (`YYYY-MM-DD`), booleanos (`true`/`false`) y tags. Un detalle importante: si quieres incluir un **enlace interno** en las propiedades, debes ponerlo entre comillas (`"[[nota]]"`), porque YAML no entiende la sintaxis de wikilinks sin ellas.
+
+### Propiedades utiles
+
+<SyntaxTable entries={[
+  { syntax: "tags", result: "[tag1, tag2]", description: "Tags de la nota (equivale a #tag en el cuerpo)" },
+  { syntax: "fecha", result: "2025-01-15", description: "Fecha de creacion o referencia" },
+  { syntax: "estado", result: "borrador | revisado | terminado", description: "Estado de la nota" },
+  { syntax: "fuente", result: "URL o titulo", description: "Fuente original de la informacion" },
+  { syntax: "aliases", result: "[alias1, alias2]", description: "Nombres alternativos para encontrar la nota" }
+]} />
+
+### Aliases
+
+La propiedad `aliases` merece atencion especial porque resuelve un problema comun: a veces quieres enlazar a una nota pero con un nombre diferente al del archivo. Los aliases definen nombres alternativos que funcionan con el autocompletado de wikilinks:
+
+```markdown
+---
+aliases:
+  - JS
+  - ECMAScript
+---
+
+# JavaScript
+```
+
+Ahora puedes enlazar a esta nota escribiendo `[[JS]]` o `[[ECMAScript]]` ademas de `[[JavaScript]]`.
+
+---
+
+## 5. Templates (plantillas)
+
+Las plantillas son una de esas funcionalidades que no parecen importantes al principio, pero que terminan siendo indispensables. La idea es simple: creas notas con una estructura predefinida, y cuando necesitas una nota nueva del mismo tipo, insertas el template y solo rellenas el contenido. Esto te ahorra tiempo y, mas importante, mantiene la consistencia en tu vault.
+
+### Configurar las plantillas
+
+1. Ve a **Settings > Core plugins** y activa **Templates**.
+2. En **Settings > Templates**, configura la **carpeta de plantillas** (por ejemplo, `plantillas`).
+3. Crea tus plantillas como notas normales dentro de esa carpeta.
+
+### Variables de template
+
+Las plantillas soportan variables que se reemplazan automaticamente al insertar el template:
+
+<SyntaxTable entries={[
+  { syntax: "{{date}}", result: "(fecha actual)", description: "Inserta la fecha de hoy en el formato por defecto (YYYY-MM-DD)" },
+  { syntax: "{{date:YYYY-MM-DD}}", result: "(fecha formateada)", description: "Inserta la fecha con un formato personalizado (usa sintaxis Moment.js)" },
+  { syntax: "{{time}}", result: "(hora actual)", description: "Inserta la hora actual en formato HH:mm" },
+  { syntax: "{{time:HH:mm:ss}}", result: "(hora formateada)", description: "Inserta la hora con formato personalizado" },
+  { syntax: "{{title}}", result: "(titulo de la nota)", description: "Inserta el nombre del archivo de la nota" }
+]} />
+
+### Ejemplo: template de nota de concepto
+
+Crea `plantillas/concepto.md`:
+
+```markdown
+---
+tags:
+  - concepto
+fecha: "{{date}}"
+estado: borrador
+---
+
+# {{title}}
+
+## Que es?
+
+(Define el concepto en tus propias palabras)
+
+## Por que importa?
+
+(Explica por que es relevante)
+
+## Ejemplos
+
+- Ejemplo 1
+- Ejemplo 2
+
+## Relacion con otras ideas
+
+- Relacionado con [[]]
+- Ver tambien [[]]
+
+## Fuentes
+
+-
+```
+
+### Ejemplo: template de daily note
+
+Crea `plantillas/daily-note.md`:
+
+```markdown
+---
+tags:
+  - diario
+fecha: "{{date}}"
+---
+
+# {{date}}
+
+## Tareas del dia
+
+- [ ]
+- [ ]
+- [ ]
+
+## Notas
+
+(Ideas, pensamientos, cosas que aprendi)
+
+## Lo mejor del dia
+
+(Una cosa positiva que paso hoy)
+```
+
+### Insertar un template
+
+1. Crea una nota nueva (`Ctrl/Cmd + N`).
+2. Abre la paleta de comandos (`Ctrl/Cmd + P`).
+3. Busca **"Templates: Insert template"** y selecciona el template.
+
+Las variables `{'{{'}date{'}}'}`, `{'{{'}time{'}}'}` y `{'{{'}title{'}}'}` se reemplazan automaticamente.
+
+<Callout type="info" title="Templater para templates avanzados">
+Si necesitas logica mas avanzada (condicionales, prompts, JavaScript), el plugin de la comunidad **Templater** extiende las plantillas basicas con mucho mas poder.
+</Callout>
+
+---
+
+## 6. Daily notes (notas diarias)
+
+Las **daily notes** son una practica que muchos usuarios consideran el corazon de su flujo de trabajo en Obsidian. La idea es sencilla: cada dia creas una nota para capturar ideas, tareas y reflexiones. Con el tiempo, estas notas forman un diario de tu pensamiento y actividad.
+
+### Configurar Daily Notes
+
+1. Activa el core plugin **Daily notes** en Settings.
+2. Configura el **Date format** (por ejemplo, `YYYY-MM-DD` genera `2025-03-15.md`).
+3. Configura la carpeta de destino (por ejemplo, `diario/`).
+4. Selecciona tu template de daily note.
+
+### Usar daily notes
+
+<CommandTable commands={[
+  { command: "Clic en el icono de calendario (sidebar)", description: "Crear o abrir la daily note de hoy" },
+  { command: "Ctrl/Cmd + P > 'Open today's daily note'", description: "Abrir desde la paleta de comandos" }
+]} />
+
+Si la nota de hoy no existe, Obsidian la crea con tu template. Si ya existe, la abre.
+
+<Callout type="tip" title="El habito de la daily note">
+La daily note es un excelente punto de entrada a tu vault. Muchos usuarios la usan como "inbox del dia": anotan todo ahi y despues enlazan el contenido a notas permanentes. Incluso 3 lineas al dia son suficientes para establecer el habito.
+</Callout>
+
+---
+
+## 7. Busqueda avanzada
+
+A medida que tu vault crece, encontrar cosas rapidamente se vuelve esencial. Obsidian tiene un sistema de busqueda sorprendentemente potente que va mucho mas alla de buscar texto simple.
+
+<CommandTable commands={[
+  { command: "Ctrl/Cmd + F", description: "Buscar en la nota actual" },
+  { command: "Ctrl/Cmd + Shift + F", description: "Buscar en todo el vault" }
+]} />
+
+### Operadores de busqueda
+
+En la busqueda global puedes usar operadores para filtrar resultados con precision:
+
+<SyntaxTable entries={[
+  { syntax: "tag:#programacion", result: "", description: "Notas con el tag #programacion" },
+  { syntax: "path:proyectos/", result: "", description: "Notas dentro de la carpeta proyectos" },
+  { syntax: "file:daily", result: "", description: "Notas cuyo nombre contiene 'daily'" },
+  { syntax: "content:\"mi idea\"", result: "", description: "Buscar texto especifico en el contenido de las notas" },
+  { syntax: "line:(python AND tutorial)", result: "", description: "Lineas que contienen ambas palabras" },
+  { syntax: "section:(intro)", result: "", description: "Buscar dentro de una misma seccion (entre dos encabezados)" },
+  { syntax: "task-todo:pendiente", result: "", description: "Buscar en tareas no completadas (- [ ])" },
+  { syntax: "task-done:listo", result: "", description: "Buscar en tareas completadas (- [x])" },
+  { syntax: "-tag:#borrador", result: "", description: "Excluir notas con el tag #borrador" },
+  { syntax: "\"frase exacta\"", result: "", description: "Buscar una frase exacta entre comillas" },
+  { syntax: "[propiedad:valor]", result: "", description: "Buscar notas por valor de una propiedad del frontmatter" }
+]} />
+
+Lo mas poderoso es que puedes combinar estos operadores para busquedas muy precisas:
+
+```markdown
+tag:#programacion path:notas/ -tag:#borrador
+```
+
+Esto busca notas con `#programacion`, dentro de `notas/`, que no tengan `#borrador`. Una vez que te acostumbras a usar estos operadores, encontrar cualquier cosa en tu vault es cuestion de segundos.
+
+---
+
+## 8. Plugins esenciales de la comunidad
+
+Obsidian tiene mas de 2000 plugins de la comunidad, pero no necesitas ni una fraccion de ellos para empezar. Hay tres que vale la pena conocer porque resuelven necesidades muy comunes.
+
+### Calendar
+
+El plugin **Calendar** agrega un calendario visual que se integra con tus daily notes. Haz clic en un dia para abrir o crear su nota. Los dias con notas aparecen resaltados, lo que te da una vision rapida de tu consistencia y te facilita navegar entre dias.
+
+### Dataview
+
+**Dataview** es como darle superpoderes a tu vault: lo convierte en una base de datos consultable. Puedes escribir consultas para listar, filtrar y ordenar notas por sus propiedades, lo cual es increiblemente util cuando tienes cientos de notas:
+
+````markdown
+```dataview
+TABLE fecha, estado
+FROM #concepto
+WHERE estado = "borrador"
+SORT fecha DESC
+```
+````
+
+### Templater
+
+**Templater** es la version avanzada del plugin de templates integrado. Permite prompts, condicionales, bucles y ejecucion de JavaScript dentro de plantillas. Si las plantillas basicas se te quedan cortas, este plugin es el siguiente paso natural.
+
+Para instalar plugins de la comunidad: **Settings > Community plugins > Browse**.
+
+<Callout type="warning" title="No instales todo de golpe">
+Empieza solo con los core plugins. Cuando sientas una necesidad concreta que un plugin resuelve, instalalo. Un vault con pocos plugins bien usados es mejor que uno con 50 que no entiendes.
+</Callout>
+
+---
+
+## Mini ejercicio
+
+Vamos a armar tu sistema completo. Si completaste los ejercicios de los modulos 8 y 9, ya tienes un vault con notas.
+
+### Paso 1: Crear la estructura de carpetas
+
+En tu vault `mi-cerebro`, crea estas carpetas: `inbox`, `notas`, `proyectos`, `recursos`, `plantillas` y `diario`. Mueve las notas que ya tengas a la carpeta que corresponda.
+
+### Paso 2: Crear 2 templates
+
+1. **`plantillas/concepto.md`**: un template con frontmatter (tags, fecha, estado), secciones para definicion, importancia, ejemplos y notas relacionadas. Usa las variables `{'{{'}title{'}}'}` y `{'{{'}date{'}}'}`.
+2. **`plantillas/daily-note.md`**: un template con frontmatter, checkboxes para tareas del dia, seccion de notas e ideas, y una reflexion del dia.
+
+### Paso 3: Configurar y escribir tu primera daily note
+
+1. Activa el core plugin **Daily notes**.
+2. Configura: formato `YYYY-MM-DD`, carpeta `diario/`, template `plantillas/daily-note.md`.
+3. Abre la daily note de hoy y rellena al menos las tareas y una idea.
+
+### Paso 4: Crear una nota con el template de concepto
+
+1. Crea una nota nueva e inserta el template de concepto.
+2. Escribe sobre un concepto que te interese (Markdown, Zettelkasten, backlinks...).
+3. Incluye al menos 2 enlaces a otras notas y un tag relevante.
+
+### Paso 5: Busqueda avanzada
+
+Prueba estas busquedas (`Ctrl/Cmd + Shift + F`):
+
+1. Todas las notas con un tag especifico.
+2. Notas dentro de una carpeta concreta.
+3. Una frase exacta que sepas que escribiste en alguna nota.
+
+<Callout type="tip" title="Felicitaciones">
+Si completaste los tres modulos de Obsidian (8, 9 y 10), ya tienes las bases para mantener un sistema de notas personal con Markdown. Lo mas importante ahora es el habito: escribe una nota al dia, enlazala con lo que ya tienes y deja que tu segundo cerebro crezca.
+</Callout>

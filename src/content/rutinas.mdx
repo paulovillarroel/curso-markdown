@@ -1,0 +1,614 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Rutinas de Practica Diaria
+
+Aprender Markdown y Obsidian es como aprender a escribir: se necesita practica constante. Este plan de 3 semanas te llevara de principiante a usuario competente con sesiones cortas y enfocadas. No necesitas largas sesiones maratonicas; lo que realmente transforma tu habilidad es la repeticion diaria, aunque sea breve. Piensa en estas rutinas como un entrenamiento: cada dia construye sobre el anterior, y al final de las tres semanas miraras atras sorprendido de cuanto has avanzado.
+
+<Callout type="tip" title="Consejo clave">
+La consistencia importa mas que la duracion. Es mejor practicar 15 minutos cada dia que 2 horas un solo dia de la semana.
+</Callout>
+
+---
+
+## Semana 1: Fundamentos de Markdown (15 min/dia)
+
+El objetivo de esta semana es dominar la sintaxis basica de Markdown. Al final, podras crear documentos simples con formato profesional. Estos primeros dias son los mas importantes del curso: todo lo que viene despues se construye sobre estas bases, asi que no te apresures. Toma cada dia con calma, asegurate de que cada concepto quede solido, y avanza al siguiente solo cuando te sientas comodo.
+
+### Dia 1: Encabezados y parrafos
+
+Los encabezados son la columna vertebral de cualquier documento. Son lo primero que un lector ve y lo que da estructura logica a tu contenido. Dominarlos desde el inicio te ahorrara reescrituras futuras, porque un documento con buena jerarquia de encabezados es un documento facil de navegar, de mantener y de ampliar.
+
+**Objetivo:** Dominar los 6 niveles de encabezados y la separacion de parrafos.
+
+**Ejercicios:**
+
+1. Crea un documento con los 6 niveles de encabezado:
+
+```markdown
+# Titulo principal
+## Subtitulo
+### Seccion
+#### Subseccion
+##### Detalle
+###### Nota
+```
+
+2. Escribe 3 parrafos separados por lineas en blanco.
+
+3. Practica saltos de linea dentro de un parrafo usando dos espacios al final o `<br>`.
+
+<Callout type="info" title="Recuerda">
+Siempre deja un espacio despues del simbolo `#`. Sin el espacio, el encabezado no se renderiza correctamente.
+</Callout>
+
+**Reto extra:** Crea la estructura de un articulo con titulo, 3 secciones y 2 subsecciones en cada una.
+
+---
+
+### Dia 2: Negrita, cursiva y tachado
+
+Ahora que sabes estructurar un documento con encabezados, es hora de darle vida al texto que hay dentro de esas secciones. El enfasis textual es como el tono de voz en una conversacion: te permite resaltar lo importante, suavizar lo secundario y tachar lo que ya no aplica. Un buen uso del enfasis convierte un parrafo plano en algo que guia la atencion del lector exactamente donde quieres.
+
+**Objetivo:** Aplicar enfasis al texto de forma fluida.
+
+**Ejercicios:**
+
+1. Escribe un parrafo usando cada tipo de enfasis:
+
+```markdown
+Este texto tiene **negrita**, *cursiva* y ~~tachado~~.
+Tambien puedes combinar ***negrita y cursiva***.
+```
+
+2. Reescribe el siguiente texto aplicando enfasis donde sea apropiado:
+
+> "Python es un lenguaje de programacion muy popular. La version 2 ya no tiene soporte. Se recomienda usar la version 3.12 o superior."
+
+3. Practica usando guiones bajos como alternativa: `_cursiva_` y `__negrita__`.
+
+**Reto extra:** Escribe 5 oraciones donde combines al menos dos tipos de enfasis en cada una.
+
+---
+
+### Dia 3: Listas (todas las variantes)
+
+Las listas son probablemente el elemento de Markdown que mas usaras en tu vida diaria. Desde listas de compras hasta documentacion tecnica, pasando por checklists de proyectos, no hay documento que no se beneficie de una buena lista. Este dia es especialmente importante porque las listas anidadas son una fuente frecuente de errores para principiantes, y dominar la indentacion ahora te evitara dolores de cabeza mas adelante.
+
+**Objetivo:** Crear listas ordenadas, desordenadas, anidadas y de tareas.
+
+**Ejercicios:**
+
+1. Crea una lista de compras desordenada con sublistas:
+
+```markdown
+- Frutas
+  - Manzanas
+  - Platanos
+- Verduras
+  - Zanahorias
+  - Brocoli
+- Lacteos
+  - Leche
+  - Queso
+```
+
+2. Crea una lista de pasos ordenada con sub-pasos:
+
+```markdown
+1. Abrir el editor
+2. Crear un archivo nuevo
+3. Escribir el contenido
+   1. Agregar titulo
+   2. Agregar cuerpo
+4. Guardar el archivo
+```
+
+3. Crea una lista de tareas con checkboxes:
+
+```markdown
+- [x] Aprender encabezados
+- [x] Aprender enfasis
+- [ ] Dominar listas
+- [ ] Practicar enlaces
+```
+
+**Reto extra:** Crea una lista de 3 niveles de profundidad que represente la estructura de carpetas de un proyecto.
+
+---
+
+### Dia 4: Enlaces e imagenes
+
+Los enlaces e imagenes son lo que convierte un documento de texto plano en un recurso verdaderamente util. Con enlaces, tu documento se conecta al mundo: puede referenciar fuentes, apuntar a otras secciones, o dirigir al lector hacia recursos complementarios. Las imagenes, por su parte, aportan contexto visual que a veces vale mas que mil palabras. La sintaxis de ambos es casi identica (solo difieren en un caracter), lo cual es elegante pero tambien una fuente comun de confusion, asi que presta atencion a los detalles.
+
+**Objetivo:** Crear enlaces e insertar imagenes en todas sus formas.
+
+**Ejercicios:**
+
+1. Practica cada tipo de enlace:
+
+```markdown
+[Enlace en linea](https://ejemplo.com)
+[Enlace con titulo](https://ejemplo.com "Mi titulo")
+[Enlace de referencia][ref1]
+<https://enlace-automatico.com>
+
+[ref1]: https://ejemplo.com "Referencia"
+```
+
+2. Practica la sintaxis de imagenes:
+
+```markdown
+![Logo de Markdown](https://via.placeholder.com/200x100)
+![Imagen local](./imagenes/foto.jpg "Descripcion")
+```
+
+3. Crea un indice de contenidos con enlaces internos:
+
+```markdown
+## Indice
+- [Seccion 1](#seccion-1)
+- [Seccion 2](#seccion-2)
+```
+
+<Callout type="info" title="Recuerda la diferencia">
+Enlace: `[texto](url)` — Imagen: `![texto alt](url)`. La diferencia es el signo `!` al inicio.
+</Callout>
+
+**Reto extra:** Crea una pagina de recursos con 10 enlaces organizados por categoria y al menos 3 imagenes.
+
+---
+
+### Dia 5: Codigo inline y bloques
+
+Si trabajas en tecnologia (o aspiras a hacerlo), este dia es fundamental. Saber insertar codigo en tus documentos es lo que distingue la documentacion profesional de las notas informales. El codigo inline te permite mencionar comandos, funciones o variables dentro de un parrafo sin romper el flujo de lectura. Los bloques de codigo, con su resaltado de sintaxis, hacen que los ejemplos sean claros y faciles de copiar. Despues de hoy, tus documentos tecnicos se veran significativamente mas pulidos.
+
+**Objetivo:** Insertar codigo en linea y bloques con resaltado de sintaxis.
+
+**Ejercicios:**
+
+1. Usa codigo inline para mencionar comandos:
+
+```markdown
+Usa `git status` para ver los cambios pendientes.
+La funcion `print()` muestra texto en consola.
+```
+
+2. Crea bloques de codigo con resaltado de sintaxis:
+
+````markdown
+```python
+def saludar(nombre):
+    return f"Hola, {nombre}!"
+```
+
+```r
+saludar <- function(nombre) {
+  paste("Hola,", nombre, "!")
+}
+```
+````
+
+3. Practica crear bloques de codigo con y sin lenguaje especifico.
+
+**Reto extra:** Documenta 3 funciones de tu lenguaje favorito usando codigo inline y bloques.
+
+---
+
+### Dias 6-7: Mini proyecto — Pagina "Sobre mi"
+
+Esta es tu primera oportunidad de combinar todo lo aprendido en un documento real. Hasta ahora has practicado cada elemento por separado, como un musico que ensaya escalas. Ahora es momento de tocar una pieza completa. No te preocupes si necesitas consultar los dias anteriores; eso es parte normal del proceso. Lo importante es que intentes escribir todo el documento de principio a fin, tomando tus propias decisiones sobre estructura y formato.
+
+**Objetivo:** Combinar todo lo aprendido en la semana en un documento real.
+
+**Requisitos del proyecto:**
+
+1. Titulo con tu nombre (H1)
+2. Seccion "Sobre mi" con parrafos formateados (negrita, cursiva)
+3. Seccion "Habilidades" con lista desordenada por categorias
+4. Seccion "Experiencia" con lista ordenada
+5. Seccion "Contacto" con enlaces
+6. Al menos una imagen (puede ser un placeholder)
+7. Una tabla con tu formacion academica
+8. Uso de lineas horizontales para separar secciones
+
+<Callout type="tip" title="Estrategia">
+Empieza con la estructura de encabezados y luego ve llenando cada seccion. No intentes escribir todo de una vez.
+</Callout>
+
+---
+
+## Semana 2: Markdown Intermedio (20 min/dia)
+
+Bienvenido a la segunda semana. Si llegaste hasta aqui, ya tienes una base solida de Markdown. Ahora es momento de subir el nivel. Esta semana introduces elementos mas avanzados que son esenciales para crear documentacion tecnica profesional: tablas que organizan datos de forma clara, citas que resaltan informacion importante, y checklists que convierten tus documentos en herramientas de trabajo activas. Las sesiones son un poco mas largas (20 minutos), pero encontraras que el ritmo se siente natural porque ya tienes la mecanica basica interiorizada.
+
+### Dia 1: Tablas
+
+Las tablas son uno de los elementos mas poderosos de Markdown para presentar datos estructurados. Cuando tienes informacion que se organiza naturalmente en filas y columnas (comparaciones, configuraciones, listas de opciones), una tabla comunica en segundos lo que un parrafo necesitaria varios minutos para explicar. La sintaxis puede parecer un poco rigida al principio, pero una vez que la dominas, crear tablas se vuelve casi automatico.
+
+**Ejercicios:**
+
+1. Crea una tabla simple:
+
+```markdown
+| Nombre | Edad | Ciudad     |
+|--------|------|------------|
+| Ana    | 28   | Madrid     |
+| Carlos | 35   | Barcelona  |
+| Lucia  | 22   | Valencia   |
+```
+
+2. Practica la alineacion de columnas:
+
+```markdown
+| Izquierda | Centro  | Derecha |
+|:----------|:-------:|--------:|
+| texto     | texto   |   texto |
+```
+
+3. Crea una tabla comparativa de al menos 3 columnas y 5 filas con formato dentro de las celdas (negrita, codigo, enlaces).
+
+---
+
+### Dia 2: Citas y blockquotes
+
+Las citas en Markdown son mucho mas versatiles de lo que parecen a primera vista. Si, puedes usarlas para citar a un autor, pero tambien son perfectas para resaltar advertencias, notas importantes o fragmentos de documentacion externa. Muchos desarrolladores las usan como "callouts" visuales para llamar la atencion sobre informacion critica. Aprende a dominarlas hoy y tendras una herramienta visual muy efectiva en tu arsenal.
+
+**Ejercicios:**
+
+1. Crea citas simples y anidadas:
+
+```markdown
+> Esta es una cita simple.
+
+> Esta es una cita
+> que ocupa varias lineas.
+>
+> > Y esta es una cita anidada.
+```
+
+2. Crea una cita con formato enriquecido (negrita, listas, codigo).
+
+3. Escribe un documento con al menos 3 citas atribuidas a diferentes autores.
+
+---
+
+### Dia 3: Checkboxes y listas de tareas
+
+Los checkboxes transforman un documento estatico en una herramienta de productividad activa. Con ellos, tu Markdown deja de ser solo texto para leer y se convierte en algo con lo que interactuas: marcas tareas completadas, rastreas progreso, y visualizas de un vistazo cuanto falta por hacer. En plataformas como GitHub, los checkboxes en issues y pull requests son parte fundamental del flujo de trabajo diario de millones de desarrolladores.
+
+**Ejercicios:**
+
+1. Crea una lista de tareas para un proyecto:
+
+```markdown
+- [x] Instalar editor de texto
+- [x] Aprender sintaxis basica
+- [ ] Dominar tablas
+- [ ] Crear primer proyecto
+```
+
+2. Crea un checklist de un proceso (por ejemplo, despliegue de una aplicacion).
+
+3. Combina checkboxes con listas anidadas y texto formateado.
+
+**Reto extra:** Crea un tablero de proyecto tipo kanban usando listas de tareas agrupadas por seccion.
+
+---
+
+### Dia 4: Combinar todo lo anterior
+
+Hoy no hay elementos nuevos que aprender, y eso es intencional. Este dia existe para que consolides todo lo que has practicado hasta ahora en un solo documento cohesivo. La verdadera habilidad con Markdown no esta en conocer cada elemento por separado, sino en saber combinarlos de forma que el documento final sea claro, profesional y facil de navegar. Piensa en este ejercicio como un ensayo general antes del proyecto de fin de semana.
+
+**Ejercicio integrador:**
+
+Crea un documento tecnico que incluya:
+
+1. Al menos 3 niveles de encabezados
+2. Codigo inline y en bloques
+3. Una tabla con al menos 5 filas
+4. Una cita con formato enriquecido
+5. Una lista de tareas
+6. Enlaces internos y externos
+
+---
+
+### Dia 5: Escribir un README completo
+
+Este es posiblemente el ejercicio mas practico de todo el curso. Los archivos README son la puerta de entrada a cualquier proyecto de software: son lo primero que lee un visitante, un potencial colaborador o un usuario nuevo. Un buen README puede ser la diferencia entre un proyecto que la gente adopta y uno que ignora. Hoy vas a crear uno desde cero, siguiendo las convenciones que encontraras en los mejores proyectos de codigo abierto.
+
+**Objetivo:** Crear un README profesional para un proyecto ficticio.
+
+**Requisitos:**
+
+1. Nombre del proyecto con descripcion breve
+2. Tabla de contenidos con enlaces internos
+3. Seccion de instalacion con bloques de codigo
+4. Seccion de uso con ejemplos
+5. Tabla de configuracion/opciones
+6. Lista de tareas pendientes (roadmap)
+7. Seccion de contribucion con pasos numerados
+8. Licencia y enlaces de contacto
+
+<Callout type="info">
+Este es el tipo de documento que escribiras frecuentemente en el mundo real. Guardalo como plantilla para futuros proyectos.
+</Callout>
+
+---
+
+### Dias 6-7: Mini proyecto — Documentar un proyecto ficticio
+
+Durante el fin de semana, vas a poner a prueba todo lo que has aprendido en estas dos semanas creando documentacion completa para un proyecto inventado. Este ejercicio simula una situacion real: cuando te unes a un equipo o inicias un proyecto propio, necesitas crear multiples archivos de documentacion que sean coherentes entre si. No se trata solo de escribir Markdown correcto, sino de pensar en quien lo va a leer y que informacion necesita.
+
+**Objetivo:** Crear documentacion completa para un proyecto inventado.
+
+Elige un proyecto ficticio (una app, una libreria, un juego) y crea:
+
+1. Un README.md con todas las secciones estandar
+2. Un CONTRIBUTING.md con guia de contribucion
+3. Un CHANGELOG.md con al menos 3 versiones ficticias
+4. Usa todos los elementos de Markdown que has aprendido
+
+<Callout type="tip" title="Consejo">
+No te preocupes por que el proyecto sea real. Lo importante es practicar la estructura y el formato de la documentacion.
+</Callout>
+
+---
+
+## Semana 3: Obsidian (20 min/dia)
+
+Felicidades por llegar a la ultima semana. Ahora pasamos de Markdown puro a **Obsidian**, la herramienta de notas que usa Markdown como base y le agrega superpoderes: wikilinks, backlinks, graph view y mas. Si las dos semanas anteriores te ensenaron a escribir documentos individuales con formato profesional, esta semana te ensenara a construir un sistema de conocimiento interconectado. Es un salto conceptual importante: dejaras de pensar en "documentos sueltos" y empezaras a pensar en "una red de ideas que se refuerzan mutuamente".
+
+### Dia 1: Instalar Obsidian, crear vault, primeras notas
+
+Todo gran sistema empieza con un primer paso, y hoy ese paso es tener Obsidian funcionando en tu computadora con tus primeras notas creadas. No subestimes la importancia de este dia: la forma en que configures tu vault inicial influira en tu experiencia futura. Lo bueno es que Obsidian es extremadamente flexible, asi que cualquier decision que tomes hoy se puede ajustar despues sin perder nada.
+
+**Objetivo:** Tener tu entorno de Obsidian funcionando con tus primeras notas.
+
+**Ejercicios:**
+
+1. Descarga e instala Obsidian desde [obsidian.md](https://obsidian.md)
+2. Crea un vault nuevo llamado "Mi Base de Conocimiento"
+3. Crea 3 notas basicas usando Markdown:
+   - Una nota de bienvenida con encabezados y listas
+   - Una nota con tus metas de aprendizaje
+   - Una nota tipo "inbox" para ideas sueltas
+
+<Callout type="info" title="Que es un vault?">
+Un vault es simplemente una carpeta en tu computadora donde Obsidian guarda tus notas como archivos `.md`. No hay formatos propietarios: son archivos Markdown normales.
+</Callout>
+
+4. Familiarizate con la interfaz: panel izquierdo (explorador de archivos), editor central y panel derecho (backlinks).
+
+---
+
+### Dia 2: Wikilinks — enlazar 5 notas entre si
+
+Los wikilinks son el corazon de Obsidian y la razon principal por la que esta herramienta es tan poderosa para gestionar conocimiento. Con la sintaxis `[[nombre-de-nota]]`, puedes conectar cualquier idea con cualquier otra en fracciones de segundo. A diferencia de los enlaces Markdown tradicionales (que requieren escribir rutas completas), los wikilinks se autocompletanm y se actualizan automaticamente si renombras una nota. Despues de hoy, enlazar ideas te parecera tan natural como subrayar un texto.
+
+**Objetivo:** Dominar los wikilinks, la funcionalidad mas importante de Obsidian.
+
+**Ejercicios:**
+
+1. Aprende la sintaxis de wikilinks:
+
+```markdown
+[[nombre-de-nota]]
+[[nombre-de-nota|texto visible]]
+[[nombre-de-nota#seccion]]
+```
+
+2. Crea 5 notas sobre un tema que te interese (por ejemplo, lenguajes de programacion) y enlazalas entre si usando wikilinks.
+
+3. Practica las variantes:
+
+```markdown
+Estoy aprendiendo [[Python]].
+Tambien me interesa [[JavaScript|JS]] para el frontend.
+Lee la seccion de [[Python#Instalacion]] para comenzar.
+```
+
+4. Experimenta con el autocompletado: escribe `[[` y observa como Obsidian te sugiere notas existentes.
+
+<Callout type="tip" title="Wikilinks vs enlaces Markdown">
+Usa wikilinks (`[[nota]]`) para enlazar notas dentro de tu vault. Usa enlaces Markdown (`[texto](url)`) para enlaces externos a sitios web.
+</Callout>
+
+---
+
+### Dia 3: Backlinks y graph view — explorar conexiones
+
+Ayer creaste conexiones entre notas de forma consciente usando wikilinks. Hoy vas a descubrir el otro lado de esas conexiones: los backlinks. Cuando una nota A enlaza a una nota B, Obsidian automaticamente sabe que la nota B es referenciada por la nota A. Esto significa que cada nota "conoce" a todas las demas notas que la mencionan, sin que tu tengas que hacer nada adicional. El graph view te permite visualizar toda esta red de conexiones como un mapa interactivo, y es uno de los momentos mas reveladores para cualquier usuario nuevo de Obsidian.
+
+**Objetivo:** Entender como Obsidian rastrea las conexiones entre tus notas.
+
+**Ejercicios:**
+
+1. Abre el panel de backlinks (icono de eslabones en el panel derecho) en cualquier nota y observa que notas enlazan hacia ella.
+
+2. Abre el **graph view** (Ctrl+G) y explora la red de conexiones de tus notas.
+
+3. Crea 3 notas nuevas que referencien a notas existentes. Vuelve al graph view y observa como crece la red.
+
+4. Prueba los **backlinks sin enlazar** (unlinked mentions): Obsidian detecta cuando mencionas el nombre de una nota aunque no uses wikilinks.
+
+5. Experimenta con los embeds para incrustar contenido de una nota en otra:
+
+```markdown
+![[nombre-de-nota]]
+![[nombre-de-nota#seccion-especifica]]
+![[imagen.png]]
+```
+
+<Callout type="info">
+Los backlinks son lo que convierte una coleccion de notas en una base de conocimiento conectada. No necesitas organizar todo en carpetas: las conexiones emergen de los enlaces.
+</Callout>
+
+---
+
+### Dia 4: Tags y propiedades (frontmatter YAML)
+
+Hasta ahora has organizado tus notas usando carpetas y wikilinks. Hoy agregas dos herramientas mas a tu arsenal organizativo: tags y propiedades YAML. Los tags te permiten clasificar notas por tema, tipo o estado sin depender de una estructura rigida de carpetas. Las propiedades (frontmatter YAML) van un paso mas alla: agregan metadatos estructurados a cada nota, como fecha de creacion, estado, autor o cualquier dato que consideres util. Juntos, tags y propiedades hacen que tu vault sea buscable y filtrable de formas que las carpetas solas nunca podrian lograr.
+
+**Objetivo:** Organizar y clasificar tus notas con tags y metadatos.
+
+**Ejercicios:**
+
+1. Agrega tags a tus notas existentes:
+
+```markdown
+#aprendizaje #markdown #curso
+```
+
+2. Prueba tags jerarquicos:
+
+```markdown
+#proyecto/activo
+#proyecto/completado
+#recurso/libro
+#recurso/video
+```
+
+3. Agrega propiedades (frontmatter YAML) a al menos 3 notas:
+
+```markdown
+---
+titulo: Mi nota sobre Python
+fecha: 2026-03-24
+tags:
+  - programacion
+  - python
+estado: en-progreso
+---
+
+# Contenido de la nota aqui...
+```
+
+4. Usa la vista de propiedades de Obsidian para editar el frontmatter visualmente.
+
+5. Busca notas por tag usando el panel de busqueda: escribe `tag:#aprendizaje`.
+
+<Callout type="warning" title="Cuidado con el frontmatter">
+El bloque YAML debe estar al inicio del archivo y debe abrirse y cerrarse con tres guiones (`---`). Si olvidas cerrarlo, toda la nota se rompe.
+</Callout>
+
+---
+
+### Dia 5: Templates y daily notes
+
+Hoy aprenderas dos funcionalidades que transformaran tu flujo de trabajo con Obsidian. Los templates eliminan la friccion de crear notas nuevas: en lugar de empezar con una pagina en blanco cada vez, tendras estructuras predefinidas que te guian y te aseguran consistencia. Las daily notes, por su parte, establecen un ritual diario de captura y reflexion que se convierte en el punto de entrada natural a tu vault. Muchos usuarios experimentados de Obsidian dicen que las daily notes son lo que finalmente hizo que el habito de tomar notas "prendiera" en su rutina.
+
+**Objetivo:** Automatizar la creacion de notas con plantillas y establecer una rutina de notas diarias.
+
+**Ejercicios:**
+
+1. Activa el plugin core "Templates" en Ajustes > Plugins principales.
+
+2. Crea una carpeta `_templates` en tu vault y crea al menos 2 plantillas:
+
+```markdown
+# {{title}}
+
+Fecha: {{date}}
+
+## Resumen
+
+## Puntos clave
+
+-
+
+## Preguntas abiertas
+
+-
+
+## Referencias
+
+- [[]]
+```
+
+3. Activa el plugin "Daily notes" y configura una carpeta para ellas (por ejemplo, `diario/`).
+
+4. Crea tu primera daily note y establece una estructura basica:
+
+```markdown
+# {{date}}
+
+## Tareas del dia
+
+- [ ]
+
+## Notas rapidas
+
+## Aprendizajes
+
+## Enlace a notas creadas hoy
+
+- [[]]
+```
+
+5. Practica insertando una plantilla en una nota nueva con Ctrl+T (o el atajo que configures).
+
+<Callout type="tip" title="Habito clave">
+Las daily notes son el punto de entrada perfecto a tu vault. Cada dia, crea una nota diaria y desde ahi enlaza a las notas de contenido que vayas creando.
+</Callout>
+
+---
+
+### Dias 6-7: Proyecto final — Construir un mini vault tematico
+
+Este es el gran final del curso, y es donde todo cobra sentido. Vas a construir un vault completo desde cero, aplicando cada concepto que has aprendido durante tres semanas: Markdown basico e intermedio, wikilinks, backlinks, tags, propiedades YAML, templates y daily notes. El resultado sera un sistema funcional que puedes seguir usando y expandiendo mucho despues de terminar este curso. Elige un tema que realmente te interese; trabajar con contenido que te motiva hara que el ejercicio sea mas productivo y divertido.
+
+**Objetivo:** Aplicar todo lo aprendido sobre Markdown y Obsidian construyendo un vault funcional desde cero.
+
+**Elige un tema** (o usa uno de estos):
+
+- Recetario personal
+- Notas de estudio de un curso
+- Diario de aprendizaje de programacion
+- Coleccion de resenas de libros/peliculas
+
+**Requisitos del proyecto:**
+
+1. **Al menos 8 notas** interconectadas con wikilinks
+2. **Propiedades YAML** en cada nota (titulo, fecha, tags, estado)
+3. **Al menos 2 plantillas** (una para notas de contenido, otra para daily notes)
+4. **Tags jerarquicos** para clasificar el contenido
+5. **Al menos 1 nota indice** que funcione como mapa del vault
+6. **Embeds** de al menos 2 notas dentro de otras
+7. **Uso correcto de Markdown** en todo el contenido: encabezados, listas, tablas, codigo, citas, enlaces, imagenes
+8. **Un graph view** donde se vean conexiones claras entre las notas
+
+Ejemplo de estructura para un vault de "Notas de estudio":
+
+```markdown
+Mi-Vault/
+  _templates/
+    plantilla-tema.md
+    plantilla-diario.md
+  diario/
+    2026-03-22.md
+    2026-03-23.md
+    2026-03-24.md
+  notas/
+    markdown-basico.md
+    listas-en-markdown.md
+    tablas-en-markdown.md
+    obsidian-wikilinks.md
+    obsidian-backlinks.md
+  indice.md
+```
+
+<Callout type="info" title="Felicidades">
+Si completaste las 3 semanas, ya dominas Markdown para crear documentos profesionales y Obsidian para gestionar tu conocimiento personal. Sigue creando notas y conectandolas; tu base de conocimiento crecera de forma organica.
+</Callout>
+
+---
+
+## Resumen del plan
+
+<CommandTable commands={[
+  { command: "Semana 1", description: "Fundamentos de Markdown: encabezados, enfasis, listas, enlaces, imagenes, codigo (15 min/dia)" },
+  { command: "Semana 2", description: "Markdown intermedio: tablas, citas, checkboxes, README, documentacion completa (20 min/dia)" },
+  { command: "Semana 3", description: "Obsidian: vault, wikilinks, backlinks, tags, frontmatter, templates, daily notes (20 min/dia)" }
+]} />

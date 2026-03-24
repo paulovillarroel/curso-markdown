@@ -1,0 +1,406 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Modulo 9: Enlaces internos y backlinks
+
+Si Obsidian fuera solo un editor de Markdown, no tendria nada de especial. Lo que lo convierte en una herramienta poderosa para gestionar conocimiento son los **enlaces internos**: la capacidad de conectar notas entre si y navegar esa red de conexiones. En este modulo vamos a dominar esta funcionalidad.
+
+---
+
+## 1. Wikilinks: la killer feature de Obsidian
+
+En Markdown estandar, los enlaces se escriben asi:
+
+```markdown
+[texto visible](https://url.com)
+```
+
+Obsidian extiende esta sintaxis con **wikilinks**, una forma rapida de enlazar a otras notas dentro de tu vault:
+
+```markdown
+[[nombre-de-nota]]
+```
+
+Eso es todo. Dos corchetes alrededor del nombre de una nota crean un enlace interno. Cuando haces clic en el, Obsidian te lleva a esa nota. Si la nota no existe, Obsidian la crea automaticamente al hacer clic.
+
+### Ejemplo practico
+
+Imagina que tienes una nota llamada `productividad.md` y quieres enlazar a ella desde otra nota:
+
+```markdown
+# Mis habitos
+
+Para mejorar mi dia a dia, estoy aplicando tecnicas de [[productividad]]
+que descubri leyendo [[Atomic Habits - James Clear]].
+
+Tambien estoy usando [[Obsidian]] como mi herramienta principal de notas.
+```
+
+Cada `[[...]]` es un enlace clickeable a otra nota. Si las notas `productividad`, `Atomic Habits - James Clear` o `Obsidian` no existen todavia, aparecen con un color diferente para indicar que son notas por crear.
+
+<Callout type="tip" title="Autocompletado">
+Mientras escribes `[[`, Obsidian muestra un menu desplegable con todas las notas de tu vault. Puedes buscar y seleccionar la nota sin escribir el nombre completo. Esto hace que crear enlaces sea extremadamente rapido.
+</Callout>
+
+---
+
+## 2. Sintaxis completa de wikilinks
+
+Los wikilinks tienen varias formas segun lo que necesites:
+
+<SyntaxTable entries={[
+  { syntax: "[[nota]]", result: "(enlace a nota)", description: "Enlace basico a otra nota del vault" },
+  { syntax: "[[nota|texto visible]]", result: "(enlace con alias)", description: "Enlace donde el texto mostrado es diferente al nombre de la nota" },
+  { syntax: "[[#seccion]]", result: "(enlace interno)", description: "Enlace a un encabezado dentro de la misma nota" },
+  { syntax: "[[nota#seccion]]", result: "(enlace a seccion)", description: "Enlace a un encabezado especifico dentro de otra nota" },
+  { syntax: "[[nota#seccion|texto]]", result: "(enlace a seccion con alias)", description: "Enlace a seccion con texto visible personalizado" },
+  { syntax: "[[nota#^bloque]]", result: "(enlace a bloque)", description: "Enlace a un bloque especifico dentro de una nota" }
+]} />
+
+### Enlace basico
+
+```markdown
+Estoy leyendo sobre [[Zettelkasten]].
+```
+
+Muestra "Zettelkasten" como enlace y apunta a la nota `Zettelkasten.md`.
+
+### Enlace con alias (texto visible)
+
+A veces el nombre de la nota no queda bien en el flujo del texto. Usa el pipe `|` para cambiar lo que se muestra:
+
+```markdown
+El [[Zettelkasten|metodo de fichas]] fue creado por Niklas Luhmann.
+```
+
+Muestra "metodo de fichas" como texto del enlace, pero apunta a la nota `Zettelkasten.md`.
+
+### Enlace a una seccion
+
+Si quieres enlazar a un encabezado especifico dentro de otra nota, agrega `#` seguido del nombre del encabezado:
+
+```markdown
+Revisa las [[productividad#Tecnica Pomodoro]] para sesiones de enfoque.
+```
+
+Esto te lleva directamente a la seccion "Tecnica Pomodoro" dentro de `productividad.md`. Al escribir `#` despues del nombre de la nota, Obsidian autocompleta los encabezados disponibles.
+
+<Callout type="info" title="Wikilinks vs enlaces Markdown estandar">
+Obsidian soporta ambas sintaxis. Los wikilinks (`[[nota]]`) son mas rapidos de escribir y se actualizan automaticamente si renombras la nota. Los enlaces Markdown (`[texto](nota.md)`) son mas compatibles con otras herramientas. Puedes elegir cual usar en la configuracion, pero los wikilinks son la opcion preferida por la mayoria de usuarios de Obsidian.
+</Callout>
+
+---
+
+## 3. Backlinks: la magia de las conexiones bidireccionales
+
+Hasta aqui hemos hablado de enlazar de una nota a otra, que es algo que cualquier editor puede hacer. Pero lo que realmente diferencia a Obsidian es lo que pasa del otro lado del enlace. Cada vez que creas un enlace de la nota A a la nota B, la nota B **sabe** que la nota A la enlaza. Estos enlaces inversos se llaman **backlinks**, y son la funcionalidad que transforma un conjunto de archivos sueltos en una red de conocimiento viva.
+
+### Como funcionan
+
+Supongamos que tienes estas tres notas:
+
+**habitos.md:**
+```markdown
+# Habitos
+
+Mis tecnicas favoritas de [[productividad]] incluyen
+el bloqueo de tiempo y la [[Tecnica Pomodoro]].
+```
+
+**lectura.md:**
+```markdown
+# Lectura
+
+En [[Atomic Habits - James Clear]] aprendi sobre la importancia
+de los sistemas vs las metas. Aplicar esto mejora mi [[productividad]].
+```
+
+Ahora, si abres la nota `productividad.md` y miras el panel de backlinks (panel derecho), veras que tanto `habitos.md` como `lectura.md` enlazan a esta nota, e incluso te muestra el contexto exacto donde aparece cada enlace. Sin que hayas hecho nada en `productividad.md`, esta nota ya sabe quien la referencia. Esto transforma tus notas de documentos aislados en una **red interconectada**.
+
+### Linked vs Unlinked mentions
+
+El panel de backlinks muestra dos secciones que vale la pena entender. Las **linked mentions** son las mas obvias: notas que enlazan explicitamente con `[[productividad]]`. Pero las **unlinked mentions** son todavia mas interesantes: Obsidian detecta notas que mencionan la palabra "productividad" en su texto sin haber creado un enlace con `[[]]`, y te sugiere convertirlas en enlaces con un solo clic.
+
+<Callout type="tip" title="Descubre conexiones ocultas">
+Las **unlinked mentions** son una de las funciones mas subestimadas de Obsidian. Revisa periodicamente las menciones no enlazadas de tus notas importantes. Muchas veces descubriras conexiones que no habias notado y puedes convertirlas en enlaces con un solo clic.
+</Callout>
+
+---
+
+## 4. Graph view: el mapa visual de tu conocimiento
+
+De todas las funcionalidades de Obsidian, el **graph view** (vista de grafo) es probablemente la mas impactante visualmente y una de las mas utiles para entender tu propio pensamiento. Se trata de un mapa interactivo donde cada nota es un **nodo** (un punto) y cada enlace es una **linea** que conecta dos nodos. El resultado es una representacion visual de toda tu red de conocimiento.
+
+Pero el graph view no es solo bonito. Es una herramienta de reflexion genuinamente util. Cuando miras el mapa de tus notas, empiezas a ver patrones que no son obvios leyendo nota por nota: areas de conocimiento que has desarrollado mucho (clusters densos de nodos), temas que creias conectados pero que en realidad estan aislados, y notas huerfanas que no tienen ningun enlace y probablemente necesitan integrarse mejor. Muchos usuarios revisan su grafo periodicamente como una practica de "mantenimiento intelectual" — es como mirar tu cerebro desde afuera.
+
+Ademas, el graph view tiene un uso muy practico en el dia a dia: descubrir caminos entre ideas. Si estas trabajando en un tema y no recuerdas que mas escribiste al respecto, el grafo local de esa nota te muestra instantaneamente todo lo que esta conectado, a uno o dos niveles de distancia. Es como tener un indice visual que se construye solo.
+
+### Abrir el graph view
+
+<CommandTable commands={[
+  { command: "Clic en 'Open graph view' en el Ribbon (barra lateral izquierda)", description: "Abrir el graph view global (todas las notas)" },
+  { command: "Ctrl/Cmd + P > buscar 'graph'", description: "Abrir desde la paleta de comandos" },
+  { command: "Ctrl/Cmd + P > 'Open local graph'", description: "Ver el grafo local de la nota activa" }
+]} />
+
+### Como leer el grafo
+
+Cuando abres el grafo, lo primero que notas son los nodos de diferentes tamanos. Los **nodos grandes** representan notas con muchas conexiones, los "hubs" de tu conocimiento. Los **nodos pequenos** tienen pocas conexiones, y los **nodos huerfanos** aparecen aislados, sin ningun enlace a otras notas. Tambien vas a notar **clusters**, que son grupos de notas muy conectadas entre si e indican temas o areas de conocimiento que has desarrollado.
+
+### Filtrar el grafo
+
+El graph view tiene varias opciones para personalizar lo que ves. Puedes filtrar por tags para mostrar solo notas con ciertas etiquetas, o filtrar por carpeta para enfocarte en un area especifica. En el grafo local, puedes controlar la profundidad (cuantos niveles de conexiones se muestran), y tambien puedes asignar colores a grupos de notas segun su tag, carpeta o los resultados de una busqueda.
+
+### Grafo local vs grafo global
+
+Hay dos formas de ver el grafo. El **grafo global** muestra todas las notas y conexiones del vault de una vez, lo cual es util para tener una vista panoramica de todo tu conocimiento. El **grafo local**, en cambio, muestra solo las conexiones de una nota especifica; abrelo haciendo clic derecho en una nota y seleccionando "Open local graph". Este ultimo es mas practico en el dia a dia porque te permite explorar el contexto inmediato de lo que estas trabajando sin perderte en la marana completa.
+
+<Callout type="info" title="El grafo crece contigo">
+Al principio tu grafo sera pequeno y poco impresionante. Eso es normal. Su valor aparece con el tiempo: despues de semanas o meses de tomar notas, el grafo se convierte en un espejo de tu aprendizaje. Revisalo de vez en cuando para descubrir conexiones que no habias notado y notas aisladas que deberian estar integradas.
+</Callout>
+
+### Colores y grupos en el grafo
+
+Una funcionalidad que muchos pasan por alto es la posibilidad de **colorear nodos por grupos**. En la configuracion del graph view puedes crear reglas como "todas las notas con tag `#proyecto` se ven en verde" o "las notas en la carpeta `recursos/` se ven en azul". Esto transforma el grafo de una marana gris en un mapa tematico donde puedes identificar visualmente las areas de tu conocimiento de un vistazo.
+
+---
+
+## 5. Embeds: incrustar contenido de otras notas
+
+Los enlaces te llevan a otra nota, pero a veces quieres traer el contenido de otra nota hacia ti, sin salir de donde estas. Para eso existen los **embeds**: puedes incrustar el contenido de una nota directamente dentro de otra. La sintaxis es similar a los wikilinks, pero con un `!` al inicio.
+
+<SyntaxTable entries={[
+  { syntax: "![[nota]]", result: "(contenido completo)", description: "Incrustar todo el contenido de otra nota" },
+  { syntax: "![[nota#seccion]]", result: "(contenido de seccion)", description: "Incrustar solo una seccion especifica" },
+  { syntax: "![[nota#^bloque]]", result: "(contenido de bloque)", description: "Incrustar un bloque especifico" },
+  { syntax: "![[imagen.png]]", result: "(imagen renderizada)", description: "Incrustar una imagen del vault" },
+  { syntax: "![[documento.pdf]]", result: "(visor de PDF)", description: "Incrustar un PDF dentro de la nota" }
+]} />
+
+### Embed de nota completa
+
+```markdown
+# Resumen semanal
+
+## Lo que aprendi esta semana
+
+![[aprendizajes-semana-12]]
+
+## Metas para la proxima semana
+
+![[metas-semana-13]]
+```
+
+Esto muestra el contenido completo de ambas notas directamente en el resumen semanal. Si las notas originales se actualizan, el embed refleja los cambios automaticamente.
+
+### Embed de una seccion
+
+Si solo necesitas una parte de una nota:
+
+```markdown
+# Mi rutina matutina
+
+Empiezo el dia con la tecnica que aprendi aqui:
+
+![[productividad#Tecnica Pomodoro]]
+```
+
+Solo se incrusta la seccion "Tecnica Pomodoro" de la nota `productividad.md`.
+
+### Embed de bloques
+
+Para incrustar un parrafo o elemento especifico, usas **block references**. Primero, en la nota de origen, agrega un identificador al final del bloque:
+
+```markdown
+La regla de los dos minutos dice que si algo toma menos
+de dos minutos, hazlo ahora en lugar de posponerlo. ^regla-2min
+```
+
+Luego, en otra nota, incrusta ese bloque:
+
+```markdown
+Una tecnica que me ayuda mucho con la procrastinacion:
+
+![[productividad#^regla-2min]]
+```
+
+<Callout type="tip" title="Autocompletado de bloques">
+No necesitas memorizar los IDs de bloques. Al escribir `![[nota#^`, Obsidian te muestra todos los bloques disponibles en esa nota para que elijas el que necesitas.
+</Callout>
+
+---
+
+## 6. Imagenes en Obsidian
+
+En el modulo 5 vimos como insertar imagenes con Markdown estandar (`![alt](ruta)`). En Obsidian, lo mas comun es usar la sintaxis de embeds que ya conocemos: simplemente arrastra una imagen a tu nota o pegala desde el portapapeles, y Obsidian la guarda automaticamente en tu vault y genera el embed por ti.
+
+```markdown
+![[foto-vacaciones.png]]
+```
+
+Hasta ahi es sencillo. Pero hay algo que Markdown estandar no puede hacer y que en Obsidian es muy facil: **redimensionar imagenes**. Basta con agregar un pipe `|` seguido del ancho en pixeles, sin espacios. Esto es especialmente util cuando pegas capturas de pantalla con `Ctrl+V` y Obsidian genera algo como `![[Pasted image 20260323222827.png]]` que ocupa toda la pantalla. Solo agrega el ancho deseado:
+
+```markdown
+![[Pasted image 20260323222827.png|300]]
+```
+
+Eso muestra la imagen con un ancho de 300 pixeles, manteniendo la proporcion automaticamente. Si necesitas especificar tanto ancho como alto, separalos con `x`:
+
+```markdown
+![[Pasted image 20260323222827.png|640x480]]
+```
+
+Para imagenes externas (con URL), la sintaxis es ligeramente diferente: el ancho va donde normalmente iria el texto alternativo:
+
+```markdown
+![Descripcion|300](https://ejemplo.com/imagen.png)
+```
+
+Tambien funciona poner solo el numero como texto alt: `![300](url)`. Ambas formas son validas.
+
+<SyntaxTable entries={[
+  { syntax: "![[imagen.png]]", result: "(tamano original)", description: "Imagen local al tamano completo" },
+  { syntax: "![[imagen.png|400]]", result: "(ancho 400px)", description: "Imagen local redimensionada por ancho" },
+  { syntax: "![[imagen.png|640x480]]", result: "(640x480px)", description: "Imagen local con ancho y alto especificos" },
+  { syntax: "![alt|300](url)", result: "(ancho 300px)", description: "Imagen externa redimensionada (alt text + ancho)" }
+]} />
+
+<Callout type="tip" title="Donde guarda Obsidian las imagenes?">
+Por defecto, Obsidian guarda los archivos adjuntos (imagenes, PDFs, etc.) en la raiz del vault. Puedes cambiar esto en **Settings > Files and links > Default location for new attachments**. Una buena practica es crear una carpeta `adjuntos/` o `imagenes/` y configurar Obsidian para que guarde todo ahi, asi tu vault se mantiene ordenado.
+</Callout>
+
+---
+
+## 7. Block references
+
+Las **block references** son una forma de apuntar a un parrafo, una lista o cualquier otro bloque especifico dentro de una nota, sin necesidad de que sea un encabezado. Mientras que los enlaces a secciones apuntan a encabezados (`#`), las block references te permiten enlazar cualquier fragmento de texto.
+
+### Como funcionan
+
+Cualquier parrafo, item de lista o bloque de contenido puede recibir un identificador unico con la sintaxis `^id` al final:
+
+```markdown
+El principio de Pareto establece que el 80% de los resultados
+provienen del 20% de los esfuerzos. ^pareto
+
+Aplicaciones practicas:
+- Identifica las pocas tareas que generan mayor impacto ^tareas-impacto
+- Elimina o delega el resto
+```
+
+Ahora puedes enlazar o incrustar esos bloques desde cualquier otra nota:
+
+```markdown
+Segun el [[productividad#^pareto|principio de Pareto]], deberia
+enfocarme en las [[productividad#^tareas-impacto|tareas de mayor impacto]].
+```
+
+<Callout type="info" title="IDs automaticos">
+Si enlazas a un bloque que no tiene ID, Obsidian genera uno automaticamente (algo como `^a1b2c3`). Puedes renombrarlo despues por algo mas descriptivo.
+</Callout>
+
+---
+
+## 8. Resumen de sintaxis de Obsidian
+
+Aqui tienes toda la sintaxis de enlaces y embeds en un solo lugar:
+
+<SyntaxTable entries={[
+  { syntax: "[[nota]]", result: "(enlace)", description: "Enlace interno basico" },
+  { syntax: "[[nota|alias]]", result: "(enlace con texto)", description: "Enlace con texto visible diferente" },
+  { syntax: "[[nota#encabezado]]", result: "(enlace a seccion)", description: "Enlace a un encabezado especifico" },
+  { syntax: "[[nota#^bloque]]", result: "(enlace a bloque)", description: "Enlace a un bloque con ID" },
+  { syntax: "![[nota]]", result: "(embed completo)", description: "Incrustar nota completa" },
+  { syntax: "![[nota#encabezado]]", result: "(embed parcial)", description: "Incrustar una seccion" },
+  { syntax: "![[nota#^bloque]]", result: "(embed de bloque)", description: "Incrustar un bloque especifico" },
+  { syntax: "![[imagen.png]]", result: "(imagen)", description: "Incrustar imagen del vault" },
+  { syntax: "![[archivo.pdf]]", result: "(visor PDF)", description: "Incrustar un PDF" },
+  { syntax: "%%comentario%%", result: "(oculto)", description: "Comentario que no se renderiza" }
+]} />
+
+<Callout type="warning" title="Sintaxis exclusiva de Obsidian">
+Los wikilinks, embeds con `![[]]` y comentarios con `%%` son sintaxis especifica de Obsidian. Si compartes tus notas en GitHub o las abres con otro editor, estos elementos no se renderizaran correctamente. Para maxima compatibilidad, usa enlaces Markdown estandar (`[texto](archivo.md)`).
+</Callout>
+
+---
+
+## 9. Buenas practicas para enlazar notas
+
+Crear enlaces es facil. Crear enlaces **utiles** requiere algo de practica. Estas guias te ayudaran:
+
+### Enlaza con contexto
+
+No hagas esto:
+
+```markdown
+Ver [[productividad]].
+```
+
+Mejor asi:
+
+```markdown
+Estoy aplicando la [[productividad#Tecnica Pomodoro|tecnica Pomodoro]]
+para mantener sesiones de enfoque de 25 minutos.
+```
+
+El lector (y tu yo futuro) entiende *por que* existe el enlace sin tener que hacer clic.
+
+### Usa el principio del enlace "para mi futuro yo"
+
+Cada vez que escribas algo, preguntate: "Si leo esto en 6 meses, entendere por que este enlace esta aqui?" Si la respuesta es no, agrega contexto.
+
+### No enlaces todo
+
+No necesitas enlazar cada palabra que tenga su propia nota. Enlaza cuando la conexion aporta valor: cuando la nota enlazada expande o complementa la idea actual.
+
+<Callout type="tip" title="La regla de los 3 enlaces">
+Como minimo, intenta que cada nota nueva tenga al menos 2-3 enlaces a otras notas existentes. Esto asegura que ninguna nota quede totalmente aislada en tu vault.
+</Callout>
+
+---
+
+## Mini ejercicio
+
+Vamos a crear una mini red de conocimiento. Elige un tema que te interese (puede ser programacion, cocina, musica, fitness, historia, lo que quieras) y sigue estos pasos:
+
+### Paso 1: Crear 5 notas interconectadas
+
+Crea 5 notas sobre tu tema. Por ejemplo, si eliges "Programacion web":
+
+1. `programacion-web.md` — nota general que enlaza a las demas
+2. `html.md` — conceptos basicos de HTML
+3. `css.md` — conceptos basicos de CSS
+4. `javascript.md` — conceptos basicos de JavaScript
+5. `frameworks-frontend.md` — frameworks como React, Vue, etc.
+
+Cada nota debe:
+- Tener al menos 2 enlaces `[[]]` a otras notas de las 5.
+- Usar al menos un enlace con alias `[[nota|texto visible]]`.
+- Incluir al menos un enlace a una seccion especifica `[[nota#seccion]]`.
+
+### Paso 2: Usar embeds
+
+En la nota principal (la primera), agrega al menos un embed `![[nota#seccion]]` que incruste una seccion interesante de otra nota.
+
+### Paso 3: Explorar los backlinks
+
+1. Abre cada nota y revisa el panel de **backlinks** en el lateral derecho.
+2. Identifica: cual nota tiene mas backlinks? Esa es tu nota "hub" del tema.
+
+### Paso 4: Explorar el graph view
+
+1. Abre el **graph view** desde el Ribbon (icono de grafo en la barra lateral izquierda) o con `Ctrl/Cmd + P` y busca "graph".
+2. Observa como se conectan tus 5 notas.
+3. Abre el **local graph** de tu nota principal y de alguna nota secundaria. Compara las vistas.
+
+### Paso 5: Reflexion
+
+Responde en una nueva nota llamada `reflexion-enlaces.md`:
+- Que nota termino siendo la mas conectada?
+- Encontraste alguna conexion que no habias pensado inicialmente?
+- Como te sientes navegando entre notas con enlaces vs buscando archivos en carpetas?
+
+<Callout type="tip" title="Siguiente paso">
+En el proximo modulo aprenderemos a organizar el vault con carpetas, tags, propiedades y plantillas. Con eso tendras un sistema completo para gestionar tu conocimiento personal.
+</Callout>

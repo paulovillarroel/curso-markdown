@@ -1,0 +1,479 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+
+# Modulo 4: Listas y organizacion
+
+Las listas son una de las herramientas mas poderosas de Markdown. Te permiten
+organizar informacion de forma clara y jerarquica. En este modulo aprenderemos
+todos los tipos de listas y como combinarlas.
+
+---
+
+## Listas desordenadas
+
+Las listas desordenadas (o listas con vinetas) se crean anteponiendo un guion
+(`-`), un asterisco (`*`) o un signo mas (`+`) al texto de cada elemento:
+
+```markdown
+- Manzanas
+- Naranjas
+- Platanos
+```
+
+```markdown
+* Manzanas
+* Naranjas
+* Platanos
+```
+
+```markdown
++ Manzanas
++ Naranjas
++ Platanos
+```
+
+Las tres formas producen exactamente el mismo resultado.
+
+<SyntaxTable entries={[
+  { syntax: "- Elemento", result: "<li>Elemento</li>", description: "Lista con guion (mas comun)" },
+  { syntax: "* Elemento", result: "<li>Elemento</li>", description: "Lista con asterisco" },
+  { syntax: "+ Elemento", result: "<li>Elemento</li>", description: "Lista con signo mas" }
+]} />
+
+<Callout type="tip" title="Elige un estilo y se consistente">
+Aunque los tres simbolos funcionan igual, la mejor practica es elegir uno y
+usarlo en todo el documento. El guion (`-`) es el mas popular en la comunidad.
+</Callout>
+
+### Reglas para listas desordenadas
+
+Aunque la sintaxis es sencilla, hay tres cosas que debes tener en cuenta. Primero, el **espacio despues del simbolo es obligatorio**. Sin ese espacio, Markdown no reconoce la linea como un elemento de lista:
+
+```markdown
+- Correcto
+-Incorrecto (sin espacio)
+```
+
+Segundo, **no mezcles simbolos** dentro de la misma lista. Aunque tecnicamente funciona usar guion, asterisco y signo mas en la misma lista, es confuso para quien lee el texto plano. Elige uno y mantente fiel a el:
+
+```markdown
+- Manzanas
+- Naranjas
+- Platanos
+```
+
+Esto es mejor que:
+
+```markdown
+- Manzanas
+* Naranjas
++ Platanos
+```
+
+Tercero, **deja una linea en blanco** antes de iniciar una lista si hay texto antes de ella. Esto asegura que todos los procesadores de Markdown reconozcan la lista correctamente:
+
+```markdown
+Mis frutas favoritas:
+
+- Manzanas
+- Naranjas
+- Platanos
+```
+
+---
+
+## Listas ordenadas
+
+Las listas ordenadas usan numeros seguidos de un punto:
+
+```markdown
+1. Primer paso
+2. Segundo paso
+3. Tercer paso
+```
+
+### El numero no importa (casi)
+
+Aqui viene algo interesante: Markdown genera la numeracion automaticamente.
+Todos estos ejemplos producen la misma lista (1, 2, 3):
+
+```markdown
+1. Primer paso
+2. Segundo paso
+3. Tercer paso
+```
+
+```markdown
+1. Primer paso
+1. Segundo paso
+1. Tercer paso
+```
+
+```markdown
+3. Primer paso
+1. Segundo paso
+8. Tercer paso
+```
+
+<SyntaxTable entries={[
+  { syntax: "1. Elemento", result: "<li>Elemento</li> (numerado)", description: "Elemento de lista ordenada" },
+  { syntax: "1. / 2. / 3.", result: "Numeracion secuencial", description: "La forma recomendada de numerar" },
+  { syntax: "1. / 1. / 1.", result: "Numeracion automatica", description: "Valido: Markdown numera automaticamente" }
+]} />
+
+<Callout type="warning" title="Usa numeracion correcta para legibilidad">
+Aunque Markdown acepta cualquier numero, **escribe los numeros correctos**.
+Cuando lees el archivo como texto plano (sin renderizar), quieres que la
+numeracion tenga sentido. Recuerda: una de las ventajas de Markdown es que
+el texto plano sea legible por si mismo.
+</Callout>
+
+### Empezar desde un numero especifico
+
+El primer numero de la lista determina el inicio. Los siguientes se incrementan
+automaticamente:
+
+```markdown
+3. Tercer elemento
+4. Cuarto elemento
+5. Quinto elemento
+```
+
+Esto renderiza una lista que empieza en 3.
+
+### Reglas para listas ordenadas
+
+La sintaxis de las listas ordenadas tiene dos requisitos que debes recordar. El primero es que debes usar un **punto despues del numero**, no un parentesis. Escribir `1)` en lugar de `1.` puede funcionar en algunos procesadores, pero no es parte del Markdown estandar y puede dar resultados inconsistentes:
+
+```markdown
+1. Correcto
+1) Incorrecto en Markdown estandar
+```
+
+El segundo requisito es dejar un **espacio despues del punto**. Sin ese espacio, Markdown no interpreta la linea como parte de una lista:
+
+```markdown
+1. Correcto
+1.Incorrecto
+```
+
+---
+
+## Listas anidadas
+
+Las listas anidadas te permiten crear sub-elementos dentro de una lista.
+Se crean indentando con **espacios** (generalmente 2 o 4):
+
+### Lista desordenada anidada
+
+```markdown
+- Frutas
+  - Manzanas
+  - Naranjas
+    - Naranja dulce
+    - Naranja agria
+  - Platanos
+- Verduras
+  - Lechuga
+  - Tomate
+```
+
+### Lista ordenada anidada
+
+```markdown
+1. Preparar el entorno
+   1. Instalar Positron
+   2. Instalar extensiones
+   3. Crear carpeta de proyecto
+2. Escribir el documento
+   1. Crear archivo .md
+   2. Agregar titulo
+   3. Agregar contenido
+3. Revisar y publicar
+```
+
+### Mezclar tipos de listas
+
+Puedes combinar listas ordenadas y desordenadas en distintos niveles:
+
+```markdown
+1. Lenguajes de programacion
+   - Python
+   - JavaScript
+   - Rust
+2. Herramientas de desarrollo
+   - Positron
+   - Git
+   - Docker
+3. Bases de datos
+   - PostgreSQL
+   - MongoDB
+```
+
+<SyntaxTable entries={[
+  { syntax: "2 espacios + - Texto", result: "Sub-elemento nivel 1", description: "Primer nivel de anidacion" },
+  { syntax: "4 espacios + - Texto", result: "Sub-elemento nivel 2", description: "Segundo nivel de anidacion" },
+  { syntax: "3 espacios + 1. Texto", result: "Sub-elemento numerado", description: "Anidacion en listas ordenadas (3 espacios)" }
+]} />
+
+<Callout type="info" title="Indentacion: 2 o 4 espacios?">
+Para listas desordenadas, 2 espacios suelen ser suficientes. Para listas
+ordenadas, se necesitan al menos 3 espacios (porque "1. " ocupa 3 caracteres).
+Muchos editores usan 4 espacios como estandar, lo cual funciona para ambos tipos.
+
+La regla general: indenta al menos hasta donde comienza el texto del elemento padre.
+</Callout>
+
+### Parrafos dentro de listas
+
+Puedes agregar parrafos adicionales a un elemento de lista indentando el texto:
+
+```markdown
+1. Primer paso
+
+   Este parrafo pertenece al primer paso.
+   Nota como esta indentado al nivel del texto.
+
+2. Segundo paso
+
+   Y este parrafo pertenece al segundo paso.
+```
+
+---
+
+## Listas de tareas (checkboxes)
+
+Las listas de tareas combinan listas desordenadas con casillas de verificacion.
+Son especialmente populares en GitHub para rastrear el progreso de tareas.
+
+```markdown
+- [x] Instalar Positron
+- [x] Configurar extensiones
+- [ ] Completar modulo 3
+- [ ] Completar modulo 4
+- [ ] Crear proyecto final
+```
+
+<SyntaxTable entries={[
+  { syntax: "- [ ] Tarea", result: "Casilla sin marcar", description: "Tarea pendiente" },
+  { syntax: "- [x] Tarea", result: "Casilla marcada", description: "Tarea completada" }
+]} />
+
+### Reglas para checkboxes
+
+La sintaxis de los checkboxes puede parecer un poco rigida, pero tiene sentido una vez que entiendes la logica. Cada checkbox es, en esencia, un elemento de lista desordenada, asi que **debe empezar con `- `** (guion mas espacio), como cualquier otro item de lista. Dentro de los corchetes, usas un espacio para indicar una tarea pendiente (`[ ]`) o una `x` para indicar que esta completada (`[x]`). Lo interesante es que el espacio dentro de los corchetes de una tarea pendiente es obligatorio: `[ ]` es correcto, pero `[]` sin espacio no funciona. Este pequeno detalle es la causa de muchos dolores de cabeza al principio.
+
+<Callout type="info" title="Interactividad en GitHub">
+En GitHub, las listas de tareas en Issues y Pull Requests son **interactivas**:
+puedes hacer clic en las casillas para marcar o desmarcar tareas directamente
+desde el navegador, sin editar el archivo.
+</Callout>
+
+### Checkboxes anidados
+
+Puedes anidar tareas para crear sub-tareas:
+
+```markdown
+- [x] Modulo 1: Introduccion
+  - [x] Leer material
+  - [x] Completar ejercicio
+- [ ] Modulo 2: Primer documento
+  - [x] Instalar Positron
+  - [ ] Crear archivo sobre-mi.md
+  - [ ] Verificar con vista previa
+- [ ] Modulo 3: Formato de texto
+  - [ ] Leer material
+  - [ ] Completar ejercicio
+```
+
+---
+
+## Combinando listas con formato de texto
+
+Las listas se vuelven aun mas utiles cuando las combinas con el formato de texto que aprendimos en el modulo anterior. Puedes usar negrita para destacar conceptos clave, cursiva para matices, e incluso tachado para correciones, todo dentro de los elementos de la lista:
+
+```markdown
+- **Python**: lenguaje de programacion versatil
+  - *Ideal para*: ciencia de datos, automatizacion, web
+  - Creado por: ~~Linus Torvalds~~ Guido van Rossum
+- **JavaScript**: el lenguaje de la web
+  - *Ideal para*: frontend, backend con Node.js
+  - Frameworks populares: ***React***, Vue, Angular
+- **Rust**: lenguaje de sistemas moderno
+  - *Ideal para*: rendimiento critico, sistemas embebidos
+  - Lema: "Fearless concurrency"
+```
+
+Lo mismo aplica para listas ordenadas. Aqui, por ejemplo, el formato ayuda a que cada paso de una instruccion sea mas facil de escanear rapidamente:
+
+### Formato en listas ordenadas
+
+```markdown
+1. **Abrir** Positron desde el menu de aplicaciones
+2. **Crear** un archivo con extension `.md`
+3. **Escribir** tu contenido usando la sintaxis de Markdown
+4. **Previsualizar** con `Ctrl+Shift+V`
+5. **Guardar** con `Ctrl+S`
+```
+
+### Listas con enlaces (adelanto)
+
+Aunque veremos enlaces en detalle mas adelante, aqui un adelanto de como
+se combinan con listas:
+
+```markdown
+- [Documentacion de Markdown](https://commonmark.org)
+- [Guia de GitHub](https://guides.github.com)
+- [Tutorial interactivo](https://www.markdowntutorial.com)
+```
+
+<Callout type="tip" title="Las listas son tu herramienta de organizacion">
+Cuando no sepas como organizar informacion, empieza con una lista. Es la forma
+mas natural de estructurar ideas en Markdown. Puedes siempre refinarla despues:
+convertirla en tabla, expandirla con parrafos, o reorganizar los niveles.
+</Callout>
+
+---
+
+## Errores comunes con listas
+
+Hay algunos errores que se repiten una y otra vez cuando empiezas a trabajar con listas en Markdown, y conocerlos de antemano te evitara mucha frustracion.
+
+El mas frecuente es **olvidar la linea en blanco antes de la lista**. Si escribes texto e inmediatamente debajo colocas los elementos de la lista, algunos procesadores pueden no reconocerla como lista. La solucion es simple: siempre deja una linea en blanco entre el parrafo introductorio y el primer elemento:
+
+```markdown
+Mi lista de compras:
+- Pan
+- Leche
+```
+
+Mejor asi:
+
+```markdown
+Mi lista de compras:
+
+- Pan
+- Leche
+```
+
+Otro error clasico es la **indentacion inconsistente** en listas anidadas. Si usas 2 espacios para un sub-elemento y 3 para otro, el resultado puede ser impredecible. Markdown necesita consistencia para determinar que nivel de anidacion corresponde a cada elemento:
+
+```markdown
+- Elemento padre
+  - Sub-elemento (2 espacios - correcto)
+   - Sub-elemento (3 espacios - inconsistente)
+    - Sub-elemento (4 espacios - otro nivel)
+```
+
+Manten la misma cantidad de espacios para cada nivel.
+
+Tambien es comun **mezclar simbolos en la misma lista**, como usar guion para el primer elemento, asterisco para el segundo y signo mas para el tercero. Aunque tecnicamente funciona, es confuso para cualquiera que lea el texto plano. Lo mejor es elegir un simbolo y usarlo consistentemente en todo el documento:
+
+```markdown
+- Elemento uno
+* Elemento dos
++ Elemento tres
+```
+
+Por ultimo, los **checkboxes son especialmente sensibles a la sintaxis**. Necesitan exactamente un guion, un espacio, corchetes con un espacio dentro (o una `x`), y otro espacio antes del texto. Olvidar cualquiera de estos espacios rompe el checkbox:
+
+```markdown
+-[ ] Incorrecto (falta espacio despues del guion)
+- [] Incorrecto (falta espacio dentro de los corchetes)
+- [ ] Correcto
+```
+
+---
+
+## Resumen del modulo
+
+| Tipo de lista | Sintaxis | Uso recomendado |
+|---|---|---|
+| Desordenada | `- Elemento` | Elementos sin orden especifico |
+| Ordenada | `1. Elemento` | Pasos, instrucciones, ranking |
+| Anidada | Indentacion + simbolo | Sub-elementos y jerarquias |
+| Tarea | `- [ ] Elemento` | Seguimiento de pendientes |
+
+Reglas clave:
+
+- Siempre deja espacio despues del simbolo de lista.
+- Usa indentacion consistente para anidar.
+- Separa la lista del texto anterior con una linea en blanco.
+- Elige un simbolo (`-`, `*` o `+`) y usalo en todo el documento.
+
+---
+
+## Mini ejercicio
+
+Crea un archivo llamado `mi-organizacion.md` con las siguientes secciones:
+
+### Parte 1: Lista de compras
+
+Crea una lista desordenada con al menos **8 elementos**, organizados en
+categorias usando listas anidadas:
+
+```markdown
+## Lista de compras
+
+- Frutas
+  - Manzanas
+  - Platanos
+  - Fresas
+- Lacteos
+  - Leche
+  - Queso
+- Panaderia
+  - Pan integral
+  - Tortillas
+```
+
+### Parte 2: Mis tareas del dia
+
+Crea una lista de tareas con al menos **6 elementos**. Marca al menos
+2 como completadas. Incluye sub-tareas en al menos una de ellas:
+
+```markdown
+## Mis tareas del dia
+
+- [x] Desayunar
+- [x] Revisar correo electronico
+- [ ] Estudiar Markdown
+  - [x] Leer modulo 4
+  - [ ] Completar ejercicio
+  - [ ] Repasar conceptos
+- [ ] Hacer ejercicio
+- [ ] Preparar la cena
+- [ ] Leer 30 minutos
+```
+
+### Parte 3: Receta paso a paso
+
+Crea una lista ordenada con los pasos de tu receta favorita. Usa **negrita**
+para los ingredientes y *cursiva* para los tiempos de coccion:
+
+```markdown
+## Mi receta favorita: Pasta con tomate
+
+1. **Hervir agua** en una olla grande
+2. Agregar **sal** y **pasta** al agua hirviendo
+3. Cocinar *durante 8-10 minutos* hasta que este al dente
+4. Mientras tanto, calentar **aceite de oliva** en un sarten
+5. Agregar **ajo picado** y cocinar *por 1 minuto*
+6. Anadir **salsa de tomate** y cocinar *por 5 minutos*
+7. Escurrir la pasta y mezclar con la salsa
+8. Servir con **queso parmesano** rallado
+```
+
+### Checklist de verificacion
+
+- [ ] El archivo tiene 3 secciones con encabezados `##`
+- [ ] La lista de compras usa listas anidadas con al menos 2 niveles
+- [ ] Las tareas usan checkboxes con `- [ ]` y `- [x]`
+- [ ] La receta usa lista ordenada con formato de texto
+- [ ] La vista previa muestra todo correctamente
+
+<Callout type="tip" title="Reto adicional">
+Intenta agregar una cuarta seccion: "Mis metas del mes", usando una lista
+ordenada con sub-listas de tareas (checkboxes). Esto combina todo lo que
+aprendiste en este modulo.
+</Callout>

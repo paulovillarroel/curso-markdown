@@ -1,0 +1,168 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+
+# Modulo 1: Que es Markdown y por que aprenderlo?
+
+## Una breve historia
+
+En 2004, **John Gruber** y **Aaron Swartz** crearon Markdown con una idea simple
+pero poderosa: permitir que cualquier persona escriba texto con formato usando
+solo caracteres de texto plano.
+
+Antes de Markdown, si querias escribir un documento con formato tenias dos caminos:
+
+1. Usar un procesador de texto como Word (pesado, formato propietario).
+2. Escribir HTML a mano (verboso, dificil de leer en crudo).
+
+Markdown nacio como un punto medio: un formato que se lee facilmente como texto
+plano y se convierte a HTML con un simple procesador.
+
+<Callout type="info" title="Dato historico">
+Aaron Swartz, co-creador de Markdown, tambien fue co-creador de RSS y una figura
+clave en el activismo por el acceso abierto a la informacion. Markdown hereda ese
+espiritu: informacion accesible para todos.
+</Callout>
+
+---
+
+## Que problema resuelve Markdown?
+
+Imagina que necesitas escribir documentacion para un proyecto. Tienes varias opciones:
+
+- **Un archivo Word**: funciona, pero necesitas Microsoft Office o similar para abrirlo.
+  El formato puede romperse entre versiones. No se integra bien con Git.
+- **HTML puro**: es universal, pero escribir `<strong>texto</strong>` cada vez que
+  quieres negrita es agotador y dificil de leer.
+- **Markdown**: escribes `**texto**` y listo. Se lee perfectamente como texto plano
+  y se convierte a HTML cuando lo necesitas.
+
+### Comparacion lado a lado
+
+Veamos como se ve la misma tarea en cada formato:
+
+**Crear un titulo y un parrafo en negrita:**
+
+En Word:
+```
+(Seleccionar texto -> Menu -> Titulo 1 -> Seleccionar texto -> Boton Negrita)
+No hay representacion en texto plano. Depende del editor.
+```
+
+En HTML:
+```html
+<h1>Mi titulo</h1>
+<p><strong>Este texto es importante.</strong></p>
+```
+
+En Markdown:
+```markdown
+# Mi titulo
+
+**Este texto es importante.**
+```
+
+<SyntaxTable entries={[
+  { syntax: "Formato Word (.docx)", result: "Binario / propietario", description: "Requiere software especifico para abrir" },
+  { syntax: "HTML (.html)", result: "Texto con etiquetas", description: "Universal pero verboso y dificil de leer en crudo" },
+  { syntax: "Markdown (.md)", result: "Texto plano legible", description: "Ligero, portatil y se convierte a HTML facilmente" }
+]} />
+
+---
+
+## Donde se usa Markdown?
+
+Markdown esta en todas partes, probablemente ya lo usas sin darte cuenta. Para empezar, si alguna vez has abierto un repositorio en **GitHub o GitLab**, lo primero que ves es el archivo `README.md`, que esta escrito en Markdown. Los issues, pull requests y comentarios en estas plataformas tambien usan Markdown, asi que si colaboras en proyectos de codigo abierto, ya estas inmerso en este formato.
+
+Ahora bien, el uso de Markdown va mucho mas alla del codigo. En el mundo de la **documentacion tecnica y la publicacion cientifica**, herramientas como **MkDocs**, **Docusaurus**, **Astro** y **Hugo** usan archivos Markdown como fuente de contenido para generar sitios de documentacion completos. **Quarto** merece mencion especial: es un sistema de publicacion cientifica y tecnica que usa Markdown como base para generar documentos, presentaciones, sitios web, libros y articulos academicos. Se integra con R, Python y Julia para crear documentos reproducibles. No lo cubriremos en este curso, pero si trabajas en ciencia de datos o investigacion, vale mucho la pena explorarlo ([quarto.org](https://quarto.org)).
+
+Algo similar ocurre con los **blogs y sitios estaticos**. Plataformas como **Jekyll**, **Gatsby**, **Next.js** y **Astro** permiten escribir articulos de blog en Markdown que se convierten automaticamente en paginas web. Esto es porque Markdown separa el contenido de la presentacion, lo cual resulta ideal para flujos de publicacion modernos.
+
+Tambien encontraras Markdown en las **aplicaciones de notas** que probablemente ya usas. **Obsidian** te permite construir tu segundo cerebro con archivos Markdown. **Notion** soporta atajos de Markdown para formato rapido. Y editores como **Bear**, **Typora** e **iA Writer** estan disenados completamente alrededor de Markdown.
+
+Lo interesante es que incluso las plataformas de **mensajeria y comunicacion** han adoptado Markdown o algo muy parecido. **Slack** usa un subconjunto de Markdown para negrita, cursiva y codigo. **Discord** soporta Markdown completo en los mensajes. **Reddit** formatea sus comentarios con Markdown. **Telegram** soporta formato Markdown en mensajes. Y **WhatsApp**, aunque no es Markdown "oficial", usa convenciones muy parecidas: `*negrita*`, `_cursiva_`, `~tachado~` y `` `codigo` ``. Si ya formateaste un mensaje en WhatsApp, ya usaste algo muy cercano a Markdown.
+
+Por ultimo, incluso en el **correo electronico** puedes usar Markdown: aplicaciones como **Mailchimp** y clientes como **Thunderbird** permiten componer correos en este formato.
+
+<Callout type="tip" title="Markdown esta en mas lugares de los que crees">
+Si alguna vez pusiste *asteriscos* en WhatsApp para enviar un mensaje en negrita,
+escribiste `**texto**` en Slack, o usaste backticks en Discord para mostrar codigo,
+ya estabas usando Markdown (o algo muy parecido).
+</Callout>
+
+---
+
+## Ventajas de usar Markdown
+
+Una de las grandes virtudes de Markdown es su **portabilidad**: un archivo `.md` es texto plano, lo que significa que se abre con cualquier editor de texto en cualquier sistema operativo sin necesitar software especial. Esto conecta directamente con otra ventaja fundamental, la **legibilidad**. A diferencia de HTML, un archivo Markdown se lee perfectamente sin renderizar, porque el formato es intuitivo y no estorba la lectura.
+
+Ademas, Markdown te da **velocidad**. No necesitas quitar las manos del teclado para buscar botones en una barra de herramientas; todo el formato se aplica escribiendo. Y como es un formato tan extendido, goza de una **universalidad** enorme: funciona en GitHub, editores de texto, aplicaciones de notas, generadores de sitios estaticos, sistemas de documentacion y muchas herramientas mas.
+
+Hay dos ventajas adicionales que vale la pena destacar. La primera es el **control de versiones**: al ser texto plano, los archivos Markdown funcionan perfectamente con Git, lo que te permite ver exactamente que cambio entre dos versiones de un documento. La segunda es la **convertibilidad**: con herramientas como **Pandoc**, puedes convertir Markdown a PDF, Word, HTML, LaTeX, EPUB y muchos otros formatos. En otras palabras, escribes una vez y publicas donde quieras.
+
+---
+
+## Que NO es Markdown?
+
+Es importante aclarar algunos malentendidos comunes para que no te lleves sorpresas.
+
+<Callout type="warning" title="Conceptos erroneos frecuentes">
+Markdown **no es un lenguaje de programacion**. No tiene variables, funciones ni
+logica condicional. Es un lenguaje de **marcado ligero** (markup language).
+</Callout>
+
+Antes que nada, Markdown **no es un lenguaje de programacion**: no ejecuta codigo ni tiene logica. Tampoco es **un procesador de texto** al estilo de Word o Google Docs; si necesitas documentos con diseno complejo (columnas, margenes personalizados, etc.), Markdown no es la herramienta adecuada. En esa misma linea, Markdown **no es un formato de diseno**: no controlas colores, fuentes ni disposicion visual, solo defines la **estructura** y el **formato basico** del contenido. Por ultimo, conviene saber que Markdown **no es un estandar unico**: existen variantes como CommonMark, GitHub Flavored Markdown (GFM), MultiMarkdown y otras, cada una con extensiones propias.
+
+Entonces, que SI es Markdown? Es un formato de **texto plano** con convenciones para indicar estructura. Es una herramienta para escribir contenido de forma **rapida y limpia**. Y es, esencialmente, un **puente** entre texto plano y documentos formateados: escribes de manera natural y obtienes un resultado con formato profesional.
+
+---
+
+## El ecosistema Markdown
+
+A lo largo del tiempo, Markdown ha inspirado variantes y extensiones:
+
+| Variante | Descripcion |
+|---|---|
+| **CommonMark** | Especificacion estandarizada de Markdown |
+| **GFM** | GitHub Flavored Markdown. Anade tablas, checkboxes y mas |
+| **MDX** | Markdown + componentes JSX. Usado en documentacion moderna |
+| **R Markdown** | Markdown + codigo R ejecutable para ciencia de datos |
+| **Quarto** | Sucesor de R Markdown. Publicacion cientifica con R, Python y Julia ([quarto.org](https://quarto.org)) |
+| **MultiMarkdown** | Extiende Markdown con notas al pie, tablas avanzadas, etc. |
+
+<Callout type="info" title="Este curso usa MDX">
+Los archivos de este mismo curso estan escritos en MDX, una extension de Markdown
+que permite incrustar componentes interactivos. Llegaremos ahi, pero primero
+dominemos las bases.
+</Callout>
+
+---
+
+## Resumen del modulo
+
+- Markdown fue creado en 2004 por John Gruber y Aaron Swartz.
+- Resuelve el problema de escribir texto formateado sin depender de editores
+  visuales ni de HTML verboso.
+- Se usa en GitHub, documentacion tecnica, blogs, apps de notas y mensajeria.
+- Es portatil, legible, rapido y universal.
+- No es un lenguaje de programacion ni un procesador de texto.
+
+---
+
+## Mini ejercicio
+
+Piensa en tu dia a dia digital y responde las siguientes preguntas:
+
+1. **Identifica 3 lugares** donde ya usas (o podrias usar) Markdown sin saberlo.
+   Pueden ser aplicaciones, plataformas o herramientas.
+
+2. Para cada lugar que identificaste, escribe **un ejemplo concreto** de como
+   usarias Markdown ahi. Por ejemplo:
+   - "En Discord, uso `**texto**` para resaltar mensajes importantes."
+
+3. **Reflexion**: si tuvieras que explicarle a un amigo que es Markdown en una
+   sola frase, como lo dirias?
+
+<Callout type="tip" title="No necesitas escribir codigo todavia">
+Este ejercicio es de reflexion. En el siguiente modulo abriremos nuestro editor
+y escribiremos nuestro primer archivo Markdown real.
+</Callout>

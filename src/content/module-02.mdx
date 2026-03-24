@@ -1,0 +1,249 @@
+import Callout from '../components/Callout.astro';
+
+## Elige tu editor
+
+Para escribir Markdown solo necesitas un editor de texto. Cualquiera sirve, pero vale la pena elegir uno con buen soporte integrado que te haga la vida mas facil.
+
+**Positron** es un IDE de codigo abierto creado por Posit (los creadores de RStudio), orientado a ciencia de datos. Tiene excelente soporte para Markdown y notebooks, lo cual lo hace ideal si trabajas con R o Python. Lo puedes encontrar en [positron.posit.co](https://positron.posit.co). Si lo tuyo es mas el desarrollo web o de software en general, **VS Code** es el editor mas popular entre desarrolladores: es gratuito, incluye vista previa de Markdown y tiene miles de extensiones que lo hacen increiblemente versatil. Lo descargas en [code.visualstudio.com](https://code.visualstudio.com). Por ultimo, **Obsidian** lo aprenderemos en la segunda parte del curso (modulos 8-10). Es la herramienta ideal para tomar notas y gestionar conocimiento con Markdown, y le dedicaremos el tiempo que se merece.
+
+<Callout type="tip" title="No te compliques">
+Si no sabes cual elegir, descarga Positron. Es gratuito, funciona en Windows, macOS y Linux, y es el editor que usamos en los otros cursos de esta serie. Los conceptos que aprendas aqui aplican sin importar el editor.
+</Callout>
+
+Una vez instalado tu editor, lo unico que necesitas es saber abrir un archivo y ver la vista previa de Markdown. La vista previa se abre con `Ctrl+Shift+V` (o `Cmd+Shift+V` en macOS) en la mayoria de editores.
+
+---
+
+## Crear tu primer archivo Markdown
+
+Vamos a crear nuestro primer archivo. Sigue estos pasos:
+
+### Paso 1: Crear una carpeta de trabajo
+
+Abre tu terminal o explorador de archivos y crea una carpeta para el curso:
+
+```bash
+mkdir curso-markdown-ejercicios
+cd curso-markdown-ejercicios
+```
+
+### Paso 2: Abrir la carpeta en tu editor
+
+Desde la terminal, puedes abrir la carpeta directamente en Positron:
+
+```bash
+positron .
+```
+
+O desde Positron: **Archivo > Abrir carpeta** y selecciona `curso-markdown-ejercicios`.
+
+### Paso 3: Crear el archivo
+
+Crea un nuevo archivo y nombralo `mi-primer-documento.md`.
+
+<Callout type="warning" title="La extension importa">
+Asegurate de que el archivo termine en `.md` (o `.markdown`). Esto le dice a
+tu editor que es un archivo Markdown y activa el resaltado de sintaxis y la
+vista previa.
+</Callout>
+
+### Paso 4: Escribir contenido
+
+Escribe lo siguiente en tu archivo:
+
+```markdown
+# Mi primer documento
+
+Esto es un parrafo normal escrito en Markdown.
+
+Esto es otro parrafo. Nota como hay una linea en blanco
+entre ambos parrafos.
+```
+
+No te preocupes por entender toda la sintaxis todavia. Lo importante es que
+escribiste texto plano y Markdown le da estructura.
+
+---
+
+## Vista previa
+
+La mayoria de editores modernos incluyen vista previa de Markdown integrada.
+El atajo mas comun es `Ctrl+Shift+V` (o `Cmd+Shift+V` en macOS). Busca
+"Markdown Preview" en la paleta de comandos de tu editor si el atajo no funciona.
+
+Lo ideal es trabajar con el editor a un lado y la vista previa al otro. Asi ves
+el resultado en tiempo real mientras escribes.
+
+<Callout type="tip" title="Sincronizacion automatica">
+La vista previa se actualiza automaticamente mientras escribes. No necesitas
+guardar el archivo para ver los cambios (aunque guardar seguido es buena practica).
+</Callout>
+
+---
+
+## El flujo de trabajo con Markdown
+
+El ciclo de trabajo con Markdown es muy simple y se puede resumir en cuatro momentos:
+
+```
+Escribir -> Previsualizar -> Ajustar -> Guardar
+```
+
+Todo comienza cuando abres tu editor y **escribes** texto plano con la sintaxis de Markdown. En esta etapa no necesitas pensar en fuentes, colores ni margenes; solo te concentras en el contenido y su estructura. Una vez que tienes algo escrito, usas la vista previa del editor para **previsualizar** y confirmar que el formato se ve como esperas. Esto es especialmente util cuando estas aprendiendo la sintaxis, porque te da retroalimentacion inmediata.
+
+Si algo no se ve bien, simplemente **ajustas** la sintaxis. Con el tiempo, este paso sera casi innecesario porque la sintaxis se volvera natural y rara vez cometeras errores. Finalmente, **guardas** tu archivo con `Ctrl+S` (o `Cmd+S`). El archivo se mantiene como texto plano, listo para ser versionado con Git, convertido a HTML, o compartido con quien necesites.
+
+<Callout type="info" title="Markdown es texto plano">
+Un archivo `.md` no tiene formato oculto. Si lo abres con el Bloc de Notas,
+veras exactamente lo que escribiste. Esto es una de sus mayores ventajas: no hay
+"magia" escondida.
+</Callout>
+
+---
+
+## Estructura de un documento Markdown tipico
+
+Aunque Markdown no impone una estructura obligatoria, la mayoria de documentos
+siguen un patron comun:
+
+```markdown
+# Titulo del documento
+
+Parrafo introductorio que describe de que trata el documento.
+
+## Primera seccion
+
+Contenido de la primera seccion. Puede incluir parrafos,
+listas, imagenes, etc.
+
+### Subseccion
+
+Contenido mas especifico dentro de la primera seccion.
+
+## Segunda seccion
+
+Contenido de la segunda seccion.
+
+## Conclusion
+
+Parrafo de cierre o resumen.
+```
+
+### Convenciones comunes
+
+Hay algunas convenciones que vale la pena adoptar desde el principio. La mas importante es usar **un solo titulo `#` por documento**: el titulo principal debe aparecer solo una vez, al inicio, y el resto de la estructura se construye a partir de ahi. Esto conecta con la siguiente convencion: respetar la **jerarquia logica** de los encabezados. No saltes de `##` a `####`; manten una progresion natural de niveles, igual que harias en un esquema o un indice.
+
+En cuanto al formato del archivo en si, acostumbrate a separar los bloques de contenido (parrafos, listas, encabezados) con **lineas en blanco**. Esto mejora enormemente la legibilidad del texto plano. Y para los **nombres de archivo**, usa minusculas y guiones en lugar de espacios: `mi-documento.md` en vez de `Mi Documento.md`. Esta convencion evita problemas en distintos sistemas operativos y herramientas.
+
+---
+
+## Archivos especiales en Markdown
+
+Algunos nombres de archivo tienen un significado especial en el ecosistema:
+
+| Archivo | Proposito |
+|---|---|
+| `README.md` | Descripcion del proyecto. GitHub lo muestra automaticamente |
+| `CHANGELOG.md` | Registro de cambios entre versiones |
+| `CONTRIBUTING.md` | Guia para colaboradores del proyecto |
+| `LICENSE.md` | Informacion sobre la licencia del proyecto |
+| `CODE_OF_CONDUCT.md` | Codigo de conducta de la comunidad |
+
+<Callout type="tip" title="README.md es tu carta de presentacion">
+En GitHub, el archivo `README.md` en la raiz de un repositorio se muestra
+automaticamente en la pagina principal. Es lo primero que ven los visitantes.
+Dedicale tiempo a escribir un buen README.
+</Callout>
+
+---
+
+## Errores comunes al comenzar
+
+Cuando empiezas con Markdown, hay algunos tropiezos que casi todos cometemos. Conocerlos de antemano te ahorrara tiempo y frustracion.
+
+El mas frecuente es **olvidar la linea en blanco entre elementos**. Si pegas un parrafo justo debajo de un encabezado sin dejar un espacio, el resultado puede no ser el que esperas:
+
+```markdown
+# Titulo
+Este parrafo esta pegado al titulo.
+```
+
+Lo correcto es:
+
+```markdown
+# Titulo
+
+Este parrafo tiene una linea en blanco de separacion.
+```
+
+Otro error clasico es **no dejar espacio despues del simbolo**. Markdown necesita ese espacio para reconocer la sintaxis, asi que `#Esto` no se convertira en un titulo, pero `# Esto` si:
+
+```markdown
+#Esto no es un titulo
+```
+
+```markdown
+# Esto si es un titulo
+```
+
+Tambien es comun **usar la extension incorrecta**. El archivo debe terminar en `.md` o `.markdown`. Si lo guardas como `.txt`, el editor no activara las funciones de Markdown y perderas el resaltado de sintaxis y la vista previa.
+
+Por ultimo, si vienes de otro formato como HTML, puede que por costumbre escribas cosas como `<b>negrita</b>`. Esto es porque tu memoria muscular esta entrenada en otro sistema. En Markdown, la forma correcta es `**negrita**`, que ademas es mucho mas rapida de escribir y facil de leer.
+
+---
+
+## Resumen del modulo
+
+- Positron es el editor recomendado, pero cualquier editor con soporte para Markdown funciona.
+- Los archivos Markdown usan la extension `.md`.
+- La vista previa se abre generalmente con `Ctrl+Shift+V`.
+- El flujo es simple: escribir, previsualizar, ajustar, guardar.
+- Los documentos siguen una estructura jerarquica con encabezados.
+- En los modulos 8-10 aprenderemos Obsidian, una herramienta dedicada para notas en Markdown.
+
+---
+
+## Mini ejercicio
+
+Crea un archivo llamado `sobre-mi.md` con la siguiente informacion:
+
+1. Un **titulo** con tu nombre (usando `#`).
+2. Un **parrafo** con una breve descripcion de quien eres.
+3. Una **seccion** llamada "Mi hobby" (usando `##`) con un parrafo describiendo
+   tu pasatiempo favorito.
+4. Una **seccion** llamada "Mi frase favorita" (usando `##`) con una cita
+   que te inspire.
+
+### Ejemplo de como deberia verse tu archivo
+
+```markdown
+# Juan Perez
+
+Soy desarrollador web y me encanta aprender cosas nuevas.
+Actualmente estoy aprendiendo Markdown.
+
+## Mi hobby
+
+Me gusta tocar la guitarra. Llevo 3 anios practicando y
+mi cancion favorita para tocar es "Wish You Were Here".
+
+## Mi frase favorita
+
+"El unico modo de hacer un gran trabajo es amar lo que haces."
+- Steve Jobs
+```
+
+### Checklist de verificacion
+
+Antes de dar por terminado el ejercicio, verifica:
+
+- El archivo se llama `sobre-mi.md` (con extension `.md`).
+- Tiene un titulo principal con `#`.
+- Tiene al menos dos secciones con `##`.
+- Hay lineas en blanco entre los elementos.
+- La vista previa muestra el formato correctamente.
+
+<Callout type="tip" title="Experimenta">
+No te limites al ejemplo. Anade mas secciones si quieres. Intenta agregar
+una tercera seccion con algo que te gustaria aprender este anio.
+</Callout>

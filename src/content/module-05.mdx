@@ -1,0 +1,230 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+
+# Modulo 5: Enlaces e imagenes
+
+Los enlaces y las imagenes son lo que convierten un documento de texto plano en un documento **conectado con el mundo**. Mientras que el formato de texto le da estructura visual a tus ideas, los enlaces les dan profundidad al conectarlas con otros recursos, y las imagenes les dan riqueza al aportar contexto visual. En este modulo aprenderemos todas las formas que Markdown ofrece para crear hipervinculos e insertar imagenes, empezando por la mas sencilla y avanzando hacia las mas sofisticadas.
+
+---
+
+## Enlaces inline
+
+La forma mas comun de crear un enlace en Markdown es el formato **inline**. Se escribe el texto visible entre corchetes y la URL entre parentesis, todo junto, sin espacios. Piensa en los corchetes como una etiqueta que describe el destino y en los parentesis como la direccion a la que apunta esa etiqueta.
+
+```markdown
+[Visita Google](https://www.google.com)
+```
+
+Esto genera un enlace donde el texto "Visita Google" es clickeable y lleva a la URL indicada. El lector vera unicamente el texto entre corchetes, estilizado como un hipervinculo, mientras que la URL permanece oculta detras.
+
+<SyntaxTable entries={[
+  { syntax: "[texto](url)", result: '<a href="url">texto</a>', description: "Enlace inline basico" },
+  { syntax: "[Google](https://google.com)", result: '<a href="https://google.com">Google</a>', description: "Ejemplo con URL real" }
+]} />
+
+<Callout type="tip" title="Buena practica">
+Usa textos descriptivos en tus enlaces. Evita textos genericos como "click aqui" o "enlace". Un buen texto de enlace describe a donde lleva el enlace.
+</Callout>
+
+---
+
+## Enlaces con titulo
+
+Una vez que dominas los enlaces basicos, puedes enriquecerlos con un texto de titulo que aparecera como tooltip al pasar el cursor sobre el enlace. Para agregarlo, simplemente escribe el titulo entre comillas dobles despues de la URL, pero dentro de los parentesis.
+
+```markdown
+[Visita Google](https://www.google.com "El buscador mas popular")
+```
+
+El titulo es opcional pero mejora la accesibilidad y da contexto adicional al usuario. Resulta especialmente util cuando el texto del enlace es breve y la URL no deja claro que encontrara el lector al hacer click.
+
+<SyntaxTable entries={[
+  { syntax: '[texto](url "titulo")', result: '<a href="url" title="titulo">texto</a>', description: "Enlace con titulo (tooltip)" }
+]} />
+
+---
+
+## Enlaces de referencia
+
+Cuando un documento tiene muchos enlaces, los enlaces inline pueden dificultar la lectura del texto fuente. Imagina un parrafo con tres o cuatro URLs largas intercaladas: el codigo Markdown se vuelve dificil de leer y de editar. Los **enlaces de referencia** resuelven este problema separando la URL del texto, de forma muy parecida a como funcionan las notas al pie en un libro.
+
+Se usan en dos partes:
+
+1. **En el texto**, usas una etiqueta de referencia entre corchetes:
+
+```markdown
+Puedes buscar en [Google][1] o en [Bing][2] segun tu preferencia.
+```
+
+2. **Al final del documento** (o en cualquier parte), defines las referencias:
+
+```markdown
+[1]: https://www.google.com "Google"
+[2]: https://www.bing.com "Bing"
+```
+
+<SyntaxTable entries={[
+  { syntax: "[texto][ref]", result: "", description: "Referencia al enlace en el texto" },
+  { syntax: "[ref]: url", result: "", description: "Definicion de la referencia" },
+  { syntax: '[ref]: url "titulo"', result: "", description: "Definicion con titulo opcional" }
+]} />
+
+<Callout type="info" title="Ventaja de las referencias">
+Las definiciones de referencia no aparecen en el documento renderizado. Solo sirven para mantener limpio el texto fuente. Esto es especialmente util en documentos largos con muchos enlaces repetidos.
+</Callout>
+
+Tambien puedes usar el propio texto como referencia si coincide con la etiqueta. Esto simplifica aun mas la sintaxis cuando el texto del enlace y la etiqueta son identicos:
+
+```markdown
+Busca en [Google][] para encontrar lo que necesites.
+
+[Google]: https://www.google.com
+```
+
+---
+
+## URLs automaticas
+
+A veces no necesitas un texto descriptivo y simplemente quieres mostrar una URL tal cual como enlace clickeable. Para estos casos, Markdown ofrece las URLs automaticas: basta con encerrar la direccion entre los signos de menor y mayor.
+
+```markdown
+<https://www.ejemplo.com>
+<usuario@correo.com>
+```
+
+Este formato tambien funciona con direcciones de correo electronico, generando automaticamente un enlace `mailto:`.
+
+<SyntaxTable entries={[
+  { syntax: "<https://ejemplo.com>", result: '<a href="https://ejemplo.com">https://ejemplo.com</a>', description: "URL automatica" },
+  { syntax: "<correo@ejemplo.com>", result: '<a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a>', description: "Email automatico" }
+]} />
+
+<Callout type="warning" title="Compatibilidad">
+Muchos procesadores de Markdown modernos (como GitHub) convierten automaticamente las URLs en enlaces sin necesidad de los signos menor/mayor. Sin embargo, es buena practica usarlos para garantizar compatibilidad.
+</Callout>
+
+---
+
+## Imagenes
+
+Ahora que conoces todas las variantes de enlaces, aprender la sintaxis de imagenes sera muy sencillo, porque Markdown las trata como una extension directa de los enlaces. La unica diferencia es que las imagenes llevan un signo de exclamacion `!` al inicio. El texto entre corchetes se convierte en el **texto alternativo** (atributo `alt`), que es fundamental para la accesibilidad, ya que permite a lectores de pantalla describir la imagen a usuarios con discapacidad visual.
+
+```markdown
+![Logo de Markdown](https://markdown-here.com/img/icon256.png)
+```
+
+<SyntaxTable entries={[
+  { syntax: "![alt](url)", result: '<img src="url" alt="alt">', description: "Imagen basica" },
+  { syntax: '![alt](url "titulo")', result: '<img src="url" alt="alt" title="titulo">', description: "Imagen con titulo" }
+]} />
+
+---
+
+## Imagenes con titulo
+
+Igual que con los enlaces, puedes agregar un titulo a las imagenes colocando el texto entre comillas dobles despues de la URL. Este titulo aparecera como tooltip al pasar el cursor sobre la imagen, proporcionando informacion adicional sin ocupar espacio visible en el documento.
+
+```markdown
+![Paisaje de montana](./images/montana.jpg "Foto tomada en los Andes")
+```
+
+El titulo aparecera como tooltip al pasar el cursor sobre la imagen.
+
+---
+
+## Rutas relativas vs absolutas
+
+Cuando enlazas archivos o imagenes, es importante entender la diferencia entre los dos tipos de rutas disponibles, ya que elegir la correcta afecta tanto la portabilidad de tu proyecto como la fiabilidad de tus enlaces.
+
+Las **rutas absolutas** incluyen la URL completa desde el protocolo. Son las que usas cuando el recurso vive en internet, fuera de tu proyecto. No importa desde donde se abra tu documento: la ruta siempre apuntara al mismo lugar.
+
+```markdown
+![Logo](https://www.ejemplo.com/images/logo.png)
+[Documento](https://www.ejemplo.com/docs/guia.pdf)
+```
+
+Las **rutas relativas**, en cambio, describen la ubicacion del recurso en relacion con la posicion del archivo actual. Son ideales para recursos que viven dentro de tu propio proyecto, como imagenes locales u otros documentos. Si mueves todo el proyecto a otra carpeta o a otro servidor, las rutas relativas seguiran funcionando porque la relacion entre archivos no cambia.
+
+```markdown
+![Logo](./images/logo.png)
+[Documento](../docs/guia.pdf)
+```
+
+<SyntaxTable entries={[
+  { syntax: "./archivo.png", result: "", description: "Archivo en la misma carpeta" },
+  { syntax: "./images/foto.png", result: "", description: "Archivo en subcarpeta" },
+  { syntax: "../archivo.png", result: "", description: "Archivo en carpeta padre" },
+  { syntax: "https://ejemplo.com/foto.png", result: "", description: "URL absoluta" }
+]} />
+
+<Callout type="tip" title="Cuando usar cada una">
+Usa **rutas relativas** para archivos dentro de tu proyecto (imagenes locales, otros documentos). Usa **rutas absolutas** para recursos externos en internet. Las rutas relativas hacen tu proyecto mas portable.
+</Callout>
+
+---
+
+## Diferencia entre enlaces e imagenes
+
+Como ya habras notado a lo largo del modulo, la sintaxis de enlaces e imagenes es casi identica. La unica diferencia es el signo de exclamacion `!` al inicio: si lo incluyes, Markdown entiende que debe mostrar el recurso como imagen incrustada; si lo omites, crea un hipervinculo de texto convencional.
+
+```markdown
+[Esto es un enlace](https://ejemplo.com)
+![Esto es una imagen](https://ejemplo.com/foto.png)
+```
+
+<SyntaxTable entries={[
+  { syntax: "[texto](url)", result: '<a href="url">texto</a>', description: "Enlace: sin ! al inicio" },
+  { syntax: "![alt](url)", result: '<img src="url" alt="alt">', description: "Imagen: con ! al inicio" }
+]} />
+
+<Callout type="info">
+Un truco para recordarlo: el signo `!` es como decir "mira!" — le pides a Markdown que **muestre** la imagen en lugar de solo crear un enlace a ella.
+</Callout>
+
+Conocer esta relacion entre ambas sintaxis abre una posibilidad interesante: puedes combinar las dos para crear una **imagen que funcione como enlace**. La idea es colocar la sintaxis de imagen completa en el lugar donde normalmente iria el texto del enlace.
+
+```markdown
+[![Texto alternativo](imagen.png)](https://ejemplo.com)
+```
+
+En este caso, el lector ve la imagen en el documento y, al hacer click en ella, navega a la URL del enlace. Es un patron muy comun para logos que llevan a una pagina principal o para miniaturas que enlazan a una version en alta resolucion.
+
+---
+
+## Resumen de sintaxis
+
+<SyntaxTable entries={[
+  { syntax: "[texto](url)", result: '<a href="url">texto</a>', description: "Enlace inline" },
+  { syntax: '[texto](url "titulo")', result: '<a href="url" title="titulo">texto</a>', description: "Enlace con titulo" },
+  { syntax: "[texto][ref]", result: "", description: "Enlace de referencia" },
+  { syntax: "<url>", result: "", description: "URL automatica" },
+  { syntax: "![alt](url)", result: '<img src="url" alt="alt">', description: "Imagen" },
+  { syntax: '![alt](url "titulo")', result: '<img src="url" alt="alt" title="titulo">', description: "Imagen con titulo" },
+  { syntax: "[![alt](img)](url)", result: "", description: "Imagen como enlace" }
+]} />
+
+---
+
+## Mini ejercicio
+
+Ahora que conoces todas las formas de crear enlaces e imagenes en Markdown, es momento de ponerlas en practica en un solo documento. El objetivo de este ejercicio es que combines las distintas sintaxis que has aprendido para crear un documento conectado y visual.
+
+Empieza por crear **tres enlaces a tus sitios web favoritos**, asegurandote de que cada uno tenga un texto descriptivo y un titulo que aparezca como tooltip. Por ejemplo:
+
+```markdown
+[Wikipedia](https://es.wikipedia.org "La enciclopedia libre")
+```
+
+A continuacion, agrega **un enlace de referencia** a algun recurso que quieras compartir. Recuerda que la definicion de la referencia debe ir al final del documento, separada del texto principal. Esto te dara practica con la sintaxis de dos partes que mantiene limpio el texto fuente.
+
+Despues, inserta **una imagen** con texto alternativo descriptivo. Puedes usar cualquier URL de imagen publica; lo importante es que el texto alternativo describa con precision lo que muestra la imagen. Por ejemplo:
+
+```markdown
+![Gatito programador](https://placekitten.com/400/300 "Un gato muy concentrado")
+```
+
+Finalmente, crea **una imagen que funcione como enlace**: al hacer click en la imagen, el lector debe navegar a una URL de tu eleccion. Este ultimo punto combina las dos sintaxis principales del modulo y es una excelente forma de verificar que entiendes como se relacionan entre si.
+
+<Callout type="tip" title="Consejo para el ejercicio">
+Puedes probar tu documento en cualquier editor de Markdown online como Dillinger (https://dillinger.io) o StackEdit (https://stackedit.io) para ver como se renderiza en tiempo real.
+</Callout>

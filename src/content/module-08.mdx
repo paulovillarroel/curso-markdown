@@ -1,0 +1,272 @@
+import Callout from '../components/Callout.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Modulo 8: Introduccion a Obsidian
+
+Ya dominas Markdown. Ahora vamos a ponerlo en practica con **Obsidian**, una aplicacion gratuita de notas que usa archivos Markdown como formato nativo. Todo lo que aprendiste en los modulos anteriores funciona directamente aqui.
+
+Pero antes de entrar en la herramienta, hablemos de la idea que la inspira.
+
+---
+
+## Tu cerebro digital
+
+Piensa en cuantas cosas aprendes, lees y piensas cada semana. Articulos, conversaciones, ideas para proyectos, apuntes de un curso, reflexiones personales. Ahora piensa en cuantas de esas cosas recuerdas un mes despues. La respuesta, para la mayoria de nosotros, es desalentadoramente pocas.
+
+El concepto de **segundo cerebro** (o cerebro digital) nace de esa limitacion. La idea es simple pero poderosa: en lugar de confiar solo en tu memoria biologica, construyes un sistema externo donde capturas, organizas y conectas todo lo que aprendes. No es un archivo muerto donde las cosas van a morir, sino una red viva de notas que crece contigo y que puedes consultar, expandir y recombinar en cualquier momento.
+
+El termino fue popularizado por Tiago Forte en su libro *Building a Second Brain*, pero la idea tiene raices mucho mas antiguas. El sociologo aleman Niklas Luhmann desarrollo en los anos 60 un sistema llamado **Zettelkasten** (caja de fichas) con el que gestiono mas de 90.000 notas interconectadas a lo largo de su carrera, y que le permitio publicar mas de 70 libros. Su secreto no era una memoria prodigiosa, sino un sistema donde cada idea vivia en una ficha y cada ficha estaba conectada con otras fichas relacionadas. La estructura no venia impuesta desde arriba, sino que emergia organicamente de las conexiones.
+
+Obsidian toma esa filosofia y la lleva al mundo digital. Cada nota es un archivo Markdown (una "ficha"), los enlaces internos son las conexiones entre fichas, y el graph view te permite ver toda la red de un vistazo. No necesitas una estructura rigida de carpetas desde el principio. Empiezas escribiendo, enlazas lo que tiene sentido, y con el tiempo tu segundo cerebro toma forma.
+
+<Callout type="info" title="No es solo para academicos">
+El segundo cerebro es util para cualquier persona que trabaje con informacion: estudiantes, programadores, investigadores, escritores, profesionales de salud, emprendedores. Si alguna vez pensaste "estoy seguro de que lei algo sobre esto, pero no recuerdo donde", un segundo cerebro resuelve exactamente ese problema.
+</Callout>
+
+---
+
+## 1. Que es Obsidian?
+
+Obsidian es una aplicacion de notas personales con una filosofia clara: **tus archivos son tuyos**. A diferencia de herramientas como Notion o Evernote, Obsidian trabaja directamente con archivos `.md` almacenados en tu computadora.
+
+Eso tiene consecuencias importantes. Para empezar, no dependes de ningun servicio en la nube: tus notas existen como archivos de texto plano en tu disco duro, y puedes abrirlas con cualquier editor porque son archivos Markdown estandar, sin formato propietario. Si Obsidian desapareciera manana, tus notas seguirian siendo perfectamente legibles. Y como son archivos de texto, tambien funcionan con Git, lo que significa que puedes versionar tus notas exactamente como versionas codigo.
+
+<Callout type="info" title="Local-first">
+Obsidian sigue la filosofia **local-first**: la aplicacion funciona completamente sin internet. Tus datos viven en tu maquina, no en los servidores de otra empresa. Existe un servicio de sincronizacion de pago (Obsidian Sync), pero es completamente opcional. Puedes usar alternativas como iCloud, Dropbox, Google Drive o Git. Para mas detalles, consulta la [documentacion oficial de Obsidian](https://docs.obsidian.md/Home).
+</Callout>
+
+---
+
+## 2. Como Obsidian implementa estas ideas
+
+En la practica, Obsidian traduce la filosofia del segundo cerebro en tres principios concretos. Primero, cada nota deberia contener **una sola idea o concepto** — notas breves y enfocadas son mas faciles de enlazar y reutilizar que documentos largos que mezclan todo. Segundo, las notas se **conectan entre si** mediante enlaces internos (`[[wikilinks]]`), que veremos en detalle en el proximo modulo. Y tercero, la **estructura emerge organicamente**: no necesitas disenarun sistema perfecto de carpetas antes de escribir tu primera nota.
+
+Esto hace de Obsidian algo mas que un editor de texto. Es una herramienta para **pensar**: capturas ideas, las conectas y con el tiempo descubres relaciones que no habias visto antes.
+
+<Callout type="tip" title="No te obsesiones con el sistema perfecto">
+Muchas personas pasan mas tiempo organizando su sistema de notas que escribiendo notas. Empieza simple: crea notas y enlazalas. La estructura vendra despues de forma natural.
+</Callout>
+
+---
+
+## 3. Descarga e instalacion
+
+Obsidian es gratuito y esta disponible para todas las plataformas. Descargalo desde [obsidian.md](https://obsidian.md/):
+
+| Plataforma | Como instalar |
+|---|---|
+| **Windows** | Descarga el instalador `.exe` desde [obsidian.md](https://obsidian.md/) |
+| **macOS** | Descarga el `.dmg` desde [obsidian.md](https://obsidian.md/) o usa `brew install --cask obsidian` |
+| **Linux** | Disponible como AppImage, Snap o Flatpak |
+| **iOS** | Disponible en la App Store |
+| **Android** | Disponible en Google Play Store |
+
+La instalacion es directa: descarga, instala, abre. No necesitas crear una cuenta para empezar a usarlo (la cuenta solo es necesaria si quieres usar los servicios de pago Sync o Publish). Obsidian tambien soporta un [protocolo URI](https://help.obsidian.md/Extending+Obsidian/Obsidian+URI) (`obsidian://`) que permite abrir vaults y notas desde otras aplicaciones o scripts.
+
+---
+
+## 4. Crear tu primer vault
+
+Al abrir Obsidian por primera vez, te pedira que crees o abras un **vault**.
+
+### Que es un vault?
+
+Un vault es simplemente una **carpeta en tu computadora** que contiene archivos `.md`. Obsidian agrega una carpeta oculta `.obsidian` dentro del vault donde guarda la configuracion, pero el resto son archivos Markdown normales.
+
+```markdown
+mi-cerebro/               <-- Esto es tu vault
+├── .obsidian/            <-- Configuracion de Obsidian (se crea automaticamente)
+├── sobre-mi.md
+├── ideas.md
+└── recursos.md
+```
+
+### Donde guardar tu vault?
+
+Un buen lugar es tu carpeta personal, algo como `~/Documentos/mi-cerebro/` o `~/notas/`. Si quieres acceder a tus notas desde varios dispositivos, puedes guardar el vault dentro de una carpeta sincronizada con iCloud, Google Drive o Dropbox. Solo ten en cuenta que algunos plugins pueden tener problemas con rutas que contienen acentos o espacios, asi que es mejor evitar caracteres especiales en la ruta.
+
+<Callout type="warning" title="Un vault = una carpeta">
+Cada vault es independiente. Puedes tener multiples vaults (uno personal, uno de trabajo, uno para un proyecto), pero no se comunican entre si. Para empezar, un solo vault es suficiente.
+</Callout>
+
+### Crear el vault
+
+1. Abre Obsidian.
+2. Haz clic en **"Create new vault"** (Crear nuevo vault).
+3. Dale un nombre (por ejemplo, `mi-cerebro`).
+4. Elige la ubicacion en tu disco.
+5. Haz clic en **"Create"**.
+
+Obsidian abrira tu vault vacio, listo para recibir notas.
+
+---
+
+## 5. La interfaz
+
+La interfaz de Obsidian se organiza en tres zonas principales que te van a resultar familiares si ya usas editores como Positron.
+
+A la izquierda tienes el **panel lateral**, donde vive el explorador de archivos con todas las carpetas y notas de tu vault, la busqueda global para encontrar texto en cualquier nota y los **bookmarks** (marcadores) para acceder rapidamente a las notas que mas usas.
+
+En el centro esta el **editor**, que es donde realmente escribes. Aqui es donde tu conocimiento de Markdown entra en accion: encabezados, listas, codigo, enlaces... todo lo que ya sabes funciona directamente. Puedes abrir multiples notas en pestanas o dividir el editor en paneles lado a lado.
+
+A la derecha encontraras otro **panel lateral** con herramientas de contexto. La mas importante es la seccion de **backlinks**, que muestra que otras notas enlazan a la nota que estas viendo (profundizaremos en esto en el Modulo 9). Tambien esta el **outline**, que muestra la estructura de encabezados de la nota actual como una tabla de contenidos, y la lista de **tags** usados en la nota.
+
+<Callout type="tip" title="Personaliza tu espacio">
+Puedes arrastrar y reorganizar los paneles a tu gusto. Tambien puedes abrir multiples notas en pestanas o dividir el editor en paneles lado a lado, igual que en Positron o cualquier editor moderno.
+</Callout>
+
+---
+
+## 6. Configuracion inicial recomendada
+
+Antes de empezar a escribir, hay algunos ajustes que mejoran la experiencia. Ve a **Settings** (el icono de engranaje en la esquina inferior izquierda).
+
+Lo primero que recomiendo en la seccion de **Editor** es activar **Readable line length**. Esta opcion limita el ancho del texto para que no se extienda de lado a lado de la pantalla, lo cual mejora enormemente la legibilidad, sobre todo en monitores anchos. Si escribes en un solo idioma, tambien vale la pena activar **Spell check** para tener un corrector ortografico basico.
+
+En cuanto a la **apariencia**, puedes elegir entre el tema claro y el oscuro, o configurar que siga automaticamente el tema de tu sistema operativo. Si quieres ir mas alla, Obsidian tiene una comunidad activa de temas visuales: algunos populares son Minimal, Things y AnuPpuccin, que puedes instalar directamente desde la configuracion.
+
+Finalmente, Obsidian incluye una serie de **core plugins** (plugins integrados). Algunos vienen activados (como el explorador de archivos y la busqueda), pero otros estan desactivados por defecto. Te recomiendo verificar que estos esten activos:
+
+<CommandTable commands={[
+  { command: "Backlinks", description: "Muestra que notas enlazan a la nota actual. Esencial para la navegacion." },
+  { command: "Tags view", description: "Panel que muestra todos los tags de tu vault organizados." },
+  { command: "Outline", description: "Muestra la estructura de encabezados de la nota actual." },
+  { command: "Templates", description: "Permite crear y usar plantillas para notas recurrentes." },
+  { command: "Graph view", description: "Visualiza las conexiones entre todas tus notas como un grafo interactivo." },
+  { command: "Page preview", description: "Muestra una vista previa al pasar el cursor sobre un enlace interno." },
+  { command: "Daily notes", description: "Crea una nota diaria con un solo clic." }
+]} />
+
+---
+
+## 7. Modos de edicion
+
+Obsidian ofrece tres formas de ver y editar tus notas, y entender la diferencia te ayuda a elegir el flujo de trabajo que mejor se adapte a ti.
+
+El modo **Live Preview** es el que viene por defecto y el que recomiendo para la mayoria de usuarios. Mientras escribes, Obsidian renderiza el Markdown en tiempo real: al escribir `**negrita**` y mover el cursor fuera, el texto se muestra en negrita. Si haces clic sobre el texto formateado, vuelves a ver la sintaxis para editarla. Es lo mejor de ambos mundos.
+
+Si prefieres ver siempre la sintaxis completa sin ningun renderizado, el **Source mode** (modo fuente) te muestra el Markdown sin procesar, tal cual lo escribiste. Es similar a editar en Positron o cualquier editor de texto plano, y resulta util cuando quieres tener control total sobre lo que estas escribiendo.
+
+Por ultimo, el **Reading view** (modo lectura) muestra la nota completamente renderizada, sin posibilidad de edicion. Piensa en el como ver un documento final: es ideal para revisar o presentar tus notas sin distracciones.
+
+Para cambiar entre modos, usa el icono en la esquina superior derecha de cada nota (el icono de libro/lapiz) o el atajo:
+
+<CommandTable commands={[
+  { command: "Ctrl/Cmd + E", description: "Alternar entre modo edicion y modo lectura" }
+]} />
+
+<Callout type="info" title="Cual modo usar?">
+La mayoria de los usuarios prefieren **Live Preview** porque combina lo mejor de ambos mundos: ves el resultado mientras escribes, pero puedes editar la sintaxis con un clic. Empieza con ese y cambia si lo necesitas.
+</Callout>
+
+---
+
+## 8. Crear tu primera nota
+
+Vamos a crear una nota usando el Markdown que ya conoces. Hay varias formas de crear una nota nueva:
+
+- **Ctrl/Cmd + N**: crea una nota nueva.
+- **Clic derecho en el explorador de archivos** > "New note".
+- Escribir un enlace a una nota que no existe (lo veremos en el Modulo 9) y hacer clic en el.
+
+Crea una nota llamada `sobre-mi.md` y escribe algo como esto:
+
+```markdown
+# Sobre mi
+
+## Quien soy
+
+Soy [tu nombre], y estoy aprendiendo a organizar mis ideas con Obsidian.
+
+## Mis intereses
+
+- Programacion
+- Lectura
+- Musica
+
+## Mis metas con Obsidian
+
+1. Crear un sistema de notas personal
+2. Conectar ideas de diferentes temas
+3. Desarrollar el habito de escribir diario
+
+## Herramientas que uso
+
+| Herramienta | Uso principal |
+|---|---|
+| Positron | Programacion y ciencia de datos |
+| Obsidian | Notas personales |
+| GitHub | Proyectos |
+
+> *El conocimiento no es poder. El conocimiento es potencial de poder.*
+> — Tim Ferriss
+```
+
+Como ves, no hay nada nuevo aqui. Es el mismo Markdown que practicaste en los modulos 1 al 7. La diferencia es que ahora estas escribiendo dentro de una herramienta disenada para conectar estas notas entre si.
+
+<Callout type="tip" title="Nombra bien tus archivos">
+Usa nombres descriptivos y consistentes para tus notas. Evita nombres genericos como `nota1.md`. Prefiere nombres como `sobre-mi.md`, `ideas-proyecto-x.md` o `resumen-libro-atomichabits.md`. Puedes usar guiones o espacios; Obsidian maneja ambos bien.
+</Callout>
+
+---
+
+## 9. Atajos de teclado esenciales
+
+Estos atajos aceleran mucho el flujo de trabajo en Obsidian:
+
+<CommandTable commands={[
+  { command: "Ctrl/Cmd + N", description: "Crear una nueva nota" },
+  { command: "Ctrl/Cmd + O", description: "Abrir nota rapidamente (Quick Switcher)" },
+  { command: "Ctrl/Cmd + P", description: "Abrir la paleta de comandos" },
+  { command: "Ctrl/Cmd + E", description: "Alternar entre modo edicion y lectura" },
+  { command: "Ctrl/Cmd + F", description: "Buscar en la nota actual" },
+  { command: "Ctrl/Cmd + Shift + F", description: "Buscar en todo el vault" },
+  { command: "Ctrl/Cmd + B", description: "Alternar negrita" },
+  { command: "Ctrl/Cmd + I", description: "Alternar cursiva" },
+  { command: "Ctrl/Cmd + K", description: "Insertar enlace" },
+  { command: "Ctrl/Cmd + ,", description: "Abrir configuracion" }
+]} />
+
+<Callout type="info" title="La paleta de comandos">
+**Ctrl/Cmd + P** abre la paleta de comandos, similar a Positron. Desde ahi puedes ejecutar cualquier accion de Obsidian escribiendo su nombre. Si no recuerdas un atajo, buscalo ahi.
+</Callout>
+
+---
+
+## Mini ejercicio
+
+Es hora de poner manos a la obra. Completa los siguientes pasos:
+
+### Paso 1: Instalar Obsidian
+
+1. Ve a [obsidian.md](https://obsidian.md/) y descarga la version para tu sistema operativo.
+2. Instala y abre la aplicacion.
+
+### Paso 2: Crear tu vault
+
+1. Crea un nuevo vault llamado `mi-cerebro`.
+2. Guardalo en una ubicacion que puedas encontrar facilmente (por ejemplo, `~/Documentos/mi-cerebro/`).
+
+### Paso 3: Configurar
+
+1. Activa **Readable line length** en las opciones del editor.
+2. Elige tu tema preferido (claro u oscuro).
+3. Activa los core plugins: Backlinks, Tags view, Outline, Templates y Graph view.
+
+### Paso 4: Crear 3 notas
+
+Crea las siguientes notas usando el Markdown que ya conoces. Cada una debe tener al menos un encabezado, una lista y un parrafo:
+
+1. **sobre-mi.md**: una presentacion personal con tus intereses, metas y herramientas que usas.
+2. **ideas.md**: una lista de al menos 5 ideas o proyectos que te gustaria explorar. Usa checkboxes (`- [ ]`) para marcar cuales has empezado.
+3. **recursos.md**: una lista de recursos que consideras valiosos (libros, cursos, sitios web). Usa enlaces Markdown a las URLs de cada recurso.
+
+### Paso 5: Explorar la interfaz
+
+1. Abre el panel lateral derecho y observa la seccion de **Outline** mientras navegas tus notas.
+2. Usa **Ctrl/Cmd + O** para saltar entre tus notas usando el Quick Switcher.
+3. Prueba los tres modos de visualizacion (Live Preview, Source mode, Reading view).
+
+<Callout type="tip" title="Siguiente paso">
+En el proximo modulo vamos a aprender la funcionalidad que hace a Obsidian especial: los **enlaces internos** y los **backlinks**. Ahi es donde tus notas empiezan a conectarse entre si y a formar una verdadera red de conocimiento.
+</Callout>

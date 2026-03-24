@@ -1,0 +1,307 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Modulo 6: Codigo y bloques de codigo
+
+Una de las grandes fortalezas de Markdown es la facilidad con la que permite incluir codigo fuente en los documentos. Ya sea una variable mencionada en medio de una frase o un programa completo con resaltado de colores, Markdown tiene la sintaxis perfecta para cada caso. En este modulo exploraremos todas las opciones disponibles, desde el codigo inline mas sencillo hasta los bloques con syntax highlighting, pasando por el escapado de caracteres especiales.
+
+---
+
+## Codigo inline con backticks
+
+Para incluir codigo dentro de una linea de texto, envuelvelo con **backticks** (acento grave `` ` ``). Esto es ideal para mencionar nombres de variables, funciones, comandos o fragmentos cortos de codigo sin interrumpir el flujo del parrafo. El texto dentro de los backticks se muestra con una tipografia monoespaciada y un fondo diferenciado, lo que lo distingue visualmente del texto normal.
+
+```markdown
+La funcion `print()` en Python muestra texto en la consola.
+Usa el comando `git status` para ver los cambios pendientes.
+La variable `nombreUsuario` almacena el nombre ingresado.
+```
+
+<SyntaxTable entries={[
+  { syntax: "`codigo`", result: "<code>codigo</code>", description: "Codigo inline basico" },
+  { syntax: "`print('hola')`", result: "<code>print('hola')</code>", description: "Funcion como codigo inline" },
+  { syntax: "`git commit -m`", result: "<code>git commit -m</code>", description: "Comando como codigo inline" }
+]} />
+
+<Callout type="tip" title="Cuando usar codigo inline">
+Usa codigo inline siempre que menciones nombres de funciones, variables, comandos, nombres de archivo, etiquetas HTML o cualquier texto que represente codigo dentro de una oracion.
+</Callout>
+
+### Backticks dentro de codigo inline
+
+Si necesitas mostrar un backtick literal dentro de codigo inline, usa **doble backtick** como delimitador:
+
+```markdown
+``El backtick (`) se usa para codigo inline.``
+```
+
+Y si necesitas mostrar dobles backticks, usa triples:
+
+```markdown
+``` El codigo inline usa `` ` `` como delimitador. ```
+```
+
+---
+
+## Bloques de codigo con triple backtick
+
+Cuando necesitas incluir multiples lineas de codigo, un solo par de backticks ya no es suficiente. Para estos casos, usa **tres backticks** (` ``` `) en una linea antes del codigo y otros tres en una linea despues. Esto crea un bloque de codigo con formato monoespaciado y fondo diferenciado que preserva fielmente la estructura del codigo original.
+
+````markdown
+```
+def saludar(nombre):
+    return "Hola, " + nombre
+```
+````
+
+<Callout type="info">
+Los bloques de codigo preservan todos los espacios, tabulaciones y saltos de linea exactamente como los escribes. Esto es fundamental para lenguajes donde la indentacion importa, como Python.
+</Callout>
+
+---
+
+## Syntax highlighting
+
+Una de las funcionalidades mas utiles de los bloques de codigo es el **resaltado de sintaxis**. Simplemente agrega el nombre del lenguaje justo despues de los tres backticks de apertura, sin espacio, y el procesador de Markdown coloreara automaticamente las palabras clave, cadenas de texto, comentarios y demas elementos segun las reglas del lenguaje indicado. Veamos como se ve esto con varios lenguajes populares.
+
+### Python
+
+Python es uno de los lenguajes mas utilizados en documentacion tecnica, especialmente en ciencia de datos e inteligencia artificial. Al especificar `python` despues de los backticks, el resaltado diferenciara las palabras reservadas, los numeros, las cadenas y los comentarios:
+
+````markdown
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))  # 120
+```
+````
+
+### R
+
+Si trabajas en ciencia de datos, R es uno de los lenguajes que mas vas a documentar. El resaltado reconoce operadores de asignacion, pipes, funciones de tidyverse y la sintaxis particular de R:
+
+````markdown
+```r
+library(dplyr)
+
+datos <- mtcars %>%
+  filter(cyl == 6) %>%
+  summarise(
+    promedio_mpg = mean(mpg),
+    promedio_hp = mean(hp)
+  )
+
+print(datos)
+```
+````
+
+### HTML
+
+Cuando documentas estructura de paginas web, el resaltado de HTML distingue claramente las etiquetas, los atributos y el contenido de texto, lo que facilita mucho la lectura:
+
+````markdown
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi pagina</title>
+</head>
+<body>
+    <h1>Hola Mundo</h1>
+</body>
+</html>
+```
+````
+
+### R (ggplot2)
+
+Otro ejemplo con R, esta vez usando ggplot2 para visualizacion. El resaltado distingue las funciones, los operadores `+` de capas y los parametros esteticos:
+
+````markdown
+```r
+library(ggplot2)
+
+ggplot(mtcars, aes(x = wt, y = mpg, color = factor(cyl))) +
+  geom_point(size = 3) +
+  labs(title = "Peso vs Rendimiento",
+       x = "Peso (1000 lbs)",
+       y = "Millas por galon") +
+  theme_minimal()
+```
+````
+
+### Bash
+
+Cuando documentas procesos de instalacion, despliegue o configuracion de entornos, los bloques de Bash son fundamentales. El resaltado distingue comandos, variables, pipes y redirecciones:
+
+````markdown
+```bash
+# Crear un entorno virtual de Python
+python -m venv mi-entorno
+source mi-entorno/bin/activate
+pip install pandas numpy matplotlib
+
+# Verificar la instalacion
+python -c "import pandas; print(pandas.__version__)"
+```
+````
+
+<SyntaxTable entries={[
+  { syntax: "```python", result: "", description: "Bloque con resaltado de Python" },
+  { syntax: "```r", result: "", description: "Bloque con resaltado de R" },
+  { syntax: "```r", result: "", description: "Bloque con resaltado de R (estadistica y datos)" },
+  { syntax: "```html", result: "", description: "Bloque con resaltado de HTML" },
+  { syntax: "```bash", result: "", description: "Bloque con resaltado de Bash/Shell" },
+  { syntax: "```json", result: "", description: "Bloque con resaltado de JSON" },
+  { syntax: "```sql", result: "", description: "Bloque con resaltado de SQL" },
+  { syntax: "```markdown", result: "", description: "Bloque con resaltado de Markdown" }
+]} />
+
+<Callout type="tip" title="Lenguajes disponibles">
+La mayoria de los procesadores de Markdown soportan cientos de lenguajes. Algunos de los mas comunes son: `python`, `r`, `javascript`, `typescript`, `java`, `c`, `cpp`, `csharp`, `go`, `rust`, `ruby`, `php`, `sql`, `bash`, `json`, `yaml`, `html`, `css` y `markdown`.
+</Callout>
+
+---
+
+## Bloques de codigo con indentacion
+
+Antes de que se popularizara la sintaxis de triple backtick, existia una forma alternativa de crear bloques de codigo en Markdown: **indentar cada linea con 4 espacios** o un tabulador. Aunque esta forma sigue funcionando, tiene una desventaja importante: no soporta resaltado de sintaxis, por lo que todo el codigo se muestra en un solo color.
+
+```markdown
+    function hola() {
+        return "mundo";
+    }
+```
+
+<Callout type="warning" title="Metodo no recomendado">
+Aunque la indentacion con 4 espacios funciona, se recomienda usar siempre los triple backticks. Son mas claros visualmente, permiten especificar el lenguaje para el resaltado de sintaxis y son mas faciles de mantener.
+</Callout>
+
+---
+
+## Escapar caracteres especiales
+
+Markdown usa ciertos caracteres para su sintaxis de formato. Si necesitas mostrar estos caracteres **tal cual** sin que Markdown los interprete, anteponles una **barra invertida** (`\`). Este mecanismo se conoce como "escapado" y funciona de manera similar a como lo hacen los caracteres de escape en la mayoria de los lenguajes de programacion.
+
+```markdown
+\*Este texto no esta en cursiva\*
+\# Esto no es un encabezado
+\[Esto no es un enlace\]
+```
+
+El resultado sera:
+
+- \*Este texto no esta en cursiva\*
+- \# Esto no es un encabezado
+- \[Esto no es un enlace\]
+
+### Caracteres que necesitan escape
+
+La siguiente tabla muestra todos los caracteres especiales de Markdown que puedes necesitar escapar, junto con una descripcion de la sintaxis en la que normalmente participan:
+
+<CommandTable commands={[
+  { command: "\\*", description: "Asterisco (usado para cursiva y negrita)" },
+  { command: "\\_", description: "Guion bajo (usado para cursiva y negrita)" },
+  { command: "\\#", description: "Almohadilla (usado para encabezados)" },
+  { command: "\\[", description: "Corchete de apertura (usado para enlaces)" },
+  { command: "\\]", description: "Corchete de cierre (usado para enlaces)" },
+  { command: "\\(", description: "Parentesis de apertura (usado para URLs)" },
+  { command: "\\)", description: "Parentesis de cierre (usado para URLs)" },
+  { command: "\\`", description: "Backtick (usado para codigo)" },
+  { command: "\\>", description: "Mayor que (usado para citas)" },
+  { command: "\\|", description: "Pipe (usado para tablas)" },
+  { command: "\\-", description: "Guion (usado para listas)" },
+  { command: "\\.", description: "Punto (usado para listas ordenadas)" },
+  { command: "\\!", description: "Exclamacion (usado para imagenes)" },
+  { command: "\\\\", description: "Barra invertida (escape del propio escape)" }
+]} />
+
+<Callout type="info">
+Dentro de los bloques de codigo (inline o bloque), **no necesitas escapar nada**. Markdown muestra todo literalmente dentro del codigo. Esto es una de las grandes ventajas de los bloques de codigo.
+</Callout>
+
+---
+
+## Diferencia entre codigo inline y bloques de codigo
+
+Una pregunta frecuente al empezar con Markdown es cuando usar codigo inline y cuando usar un bloque completo. La respuesta se reduce a una cuestion de longitud y contexto.
+
+El **codigo inline** (con backtick simple) esta pensado para fragmentos breves que forman parte natural de una oracion. Lo usas cuando mencionas una variable como `nombreUsuario`, una funcion como `print()`, un nombre de archivo como `index.html`, un valor como `true` o `null`, o un comando corto como `npm install`. En todos estos casos, el codigo se integra en el flujo del parrafo sin interrumpirlo.
+
+Los **bloques de codigo** (con triple backtick), en cambio, estan disenados para fragmentos que merecen su propio espacio visual. Son la eleccion correcta cuando necesitas mostrar funciones o programas completos, ejemplos de codigo de varias lineas, archivos de configuracion, salida de terminal o logs, o cualquier fragmento que necesite preservar su formato y estructura exacta.
+
+La regla practica es sencilla: si el codigo cabe naturalmente dentro de una oracion, usa inline; si necesita su propio "escenario" para leerse correctamente, usa un bloque.
+
+```markdown
+Usa `print()` para depurar. Aqui un ejemplo completo:
+
+```python
+def depurar(mensaje, datos):
+    print(f"[DEBUG] {mensaje}: {datos}")
+```
+```
+
+<Callout type="warning">
+Un error comun es usar bloques de codigo para fragmentos de una sola palabra. Si solo mencionas una funcion como `len()` dentro de un parrafo, usa codigo inline, no un bloque completo.
+</Callout>
+
+---
+
+## Resumen de sintaxis
+
+<SyntaxTable entries={[
+  { syntax: "`codigo`", result: "<code>codigo</code>", description: "Codigo inline" },
+  { syntax: "``` (bloque)", result: "", description: "Bloque de codigo sin resaltado" },
+  { syntax: "```lenguaje", result: "", description: "Bloque con syntax highlighting" },
+  { syntax: "\\caracter", result: "", description: "Escapar caracter especial" },
+  { syntax: "``codigo con ` ``", result: "", description: "Codigo inline con backtick literal" }
+]} />
+
+---
+
+## Mini ejercicio
+
+En este ejercicio vas a crear un documento Markdown que documente una funcion de programacion, combinando todas las tecnicas de este modulo. La idea es simular lo que harias al escribir documentacion tecnica real: mezclar explicaciones en prosa con fragmentos de codigo, tanto inline como en bloque.
+
+Comienza con **un titulo** que lleve el nombre de la funcion que quieras documentar. Puede ser una funcion que conozcas de algun lenguaje o una que inventes para el ejercicio.
+
+Debajo del titulo, escribe **una descripcion** en prosa que use codigo inline para mencionar el nombre de la funcion, sus parametros y el tipo de valor que devuelve. Por ejemplo:
+
+```markdown
+La funcion `calcular_impuesto(precio, tasa)` recibe un `float` con
+el precio y otro `float` con la tasa de impuesto. Devuelve un
+`float` con el impuesto calculado.
+```
+
+A continuacion, agrega **un bloque de codigo** con la implementacion completa de la funcion, usando el resaltado del lenguaje que prefieras:
+
+````markdown
+```python
+def calcular_impuesto(precio, tasa):
+    return precio * (tasa / 100)
+```
+````
+
+Despues de la implementacion, incluye **un segundo bloque de codigo** que muestre un ejemplo de uso con su salida esperada. Esto le permite al lector verificar rapidamente que entiende como funciona:
+
+````markdown
+```python
+resultado = calcular_impuesto(100, 16)
+print(resultado)  # 16.0
+```
+````
+
+Finalmente, agrega **una nota** que use caracteres escapados para mostrar algun ejemplo de sintaxis Markdown literal. Esto te dara practica con las barras invertidas. Por ejemplo:
+
+```markdown
+Para poner texto en negrita, escribe \*\*texto\*\*.
+```
+
+<Callout type="tip" title="Consejo para el ejercicio">
+Elige cualquier funcion que conozcas o inventa una. Lo importante es practicar la combinacion de codigo inline (para menciones dentro del texto) y bloques de codigo (para fragmentos completos). Prueba al menos dos lenguajes diferentes de syntax highlighting.
+</Callout>

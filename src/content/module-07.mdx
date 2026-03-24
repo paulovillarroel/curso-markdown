@@ -1,0 +1,313 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+
+# Modulo 7: Tablas y citas
+
+Las tablas y las citas (blockquotes) son dos herramientas que elevan tus documentos Markdown de simples textos formateados a documentos verdaderamente profesionales. Las tablas te permiten organizar datos en filas y columnas de forma clara y comparativa, mientras que las citas te dan la capacidad de destacar informacion, referenciar fuentes externas o resaltar notas importantes. En este modulo aprenderemos a dominar ambas, empezando por la construccion de tablas desde cero y avanzando hasta su combinacion con citas en documentos tecnicos completos.
+
+---
+
+## Tablas basicas con pipes
+
+Las tablas en Markdown se construyen usando el caracter **pipe** (`|`) para separar columnas y guiones (`-`) para crear la linea que separa el encabezado del contenido. Aunque la sintaxis puede parecer un poco artesanal comparada con un editor visual de hojas de calculo, tiene la ventaja de ser puro texto y, por lo tanto, perfectamente compatible con el control de versiones.
+
+```markdown
+| Lenguaje   | Creador          | Ano  |
+|------------|------------------|------|
+| Python     | Guido van Rossum | 1991 |
+| JavaScript | Brendan Eich     | 1995 |
+| Go         | Google           | 2009 |
+```
+
+<Callout type="info" title="Estructura de una tabla">
+Toda tabla tiene tres partes obligatorias: la **fila de encabezado** (primera fila), la **fila de separacion** (con guiones) y al menos una **fila de datos**. Sin la fila de separacion, Markdown no reconocera la tabla.
+</Callout>
+
+### Reglas basicas
+
+Para que una tabla funcione correctamente, hay algunas convenciones que debes tener en cuenta. Cada fila debe tener el **mismo numero de columnas**; si una fila tiene menos pipes que las demas, el resultado sera impredecible segun el procesador que uses. Los pipes al inicio y al final de cada fila son **opcionales** pero recomendados, ya que mejoran significativamente la legibilidad del codigo fuente. Por ultimo, no es necesario que las columnas esten perfectamente alineadas en el texto fuente, aunque se ve mucho mejor si lo estan y facilita la edicion posterior.
+
+Este ejemplo es valido aunque no este alineado:
+
+```markdown
+|Nombre|Edad|Ciudad|
+|-|-|-|
+|Ana|28|Madrid|
+|Luis|34|Mexico|
+```
+
+<Callout type="tip" title="Alineacion del codigo fuente">
+Aunque Markdown no lo exige, alinear las columnas en el texto fuente facilita mucho la lectura y edicion. Muchos editores de codigo tienen extensiones que alinean tablas Markdown automaticamente.
+</Callout>
+
+---
+
+## Alineacion de columnas
+
+Por defecto, el texto de las celdas se alinea a la izquierda. Sin embargo, puedes controlar la alineacion de cada columna individualmente usando dos puntos (`:`) en la fila de separacion. Esta capacidad resulta especialmente valiosa cuando trabajas con datos numericos, donde la alineacion a la derecha mejora enormemente la legibilidad.
+
+```markdown
+| Producto     | Cantidad | Precio   |
+|:-------------|:--------:|---------:|
+| Manzanas     | 5        | $2.50    |
+| Pan integral | 2        | $3.75    |
+| Leche        | 1        | $1.20    |
+| **Total**    |          | **$7.45**|
+```
+
+<SyntaxTable entries={[
+  { syntax: ":---", result: "", description: "Alineacion a la izquierda (por defecto)" },
+  { syntax: ":---:", result: "", description: "Alineacion al centro" },
+  { syntax: "---:", result: "", description: "Alineacion a la derecha" }
+]} />
+
+La alineacion a la derecha es especialmente util para columnas con numeros o precios, donde los valores se leen mejor alineados por la derecha. La alineacion centrada, por su parte, funciona bien para categorias cortas o estados. Veamos un ejemplo mas elaborado que combina las tres alineaciones en un contexto financiero:
+
+```markdown
+| Concepto       | Monto     |
+|:---------------|----------:|
+| Salario        | $3,500.00 |
+| Alquiler       | -$800.00  |
+| Alimentacion   | -$400.00  |
+| Transporte     | -$150.00  |
+| **Disponible** | **$2,150.00** |
+```
+
+---
+
+## Formato dentro de tablas
+
+Una de las ventajas de las tablas en Markdown es que las celdas no estan limitadas a texto plano. Puedes usar practicamente cualquier formato Markdown dentro de ellas: negrita, cursiva, codigo inline, enlaces e incluso texto tachado. Esto te permite crear tablas ricas e informativas sin necesidad de recurrir a HTML.
+
+```markdown
+| Formato       | Sintaxis          | Ejemplo            |
+|:--------------|:------------------|:-------------------|
+| Negrita       | `**texto**`       | **importante**     |
+| Cursiva       | `*texto*`         | *enfasis*          |
+| Codigo        | `` `codigo` ``    | `variable`         |
+| Enlace        | `[texto](url)`    | [Google](https://google.com) |
+| Tachado       | `~~texto~~`       | ~~eliminado~~      |
+```
+
+<Callout type="warning" title="Limitaciones de las tablas">
+Las tablas en Markdown tienen algunas limitaciones: no puedes hacer celdas que abarquen varias filas o columnas (merge), no puedes incluir listas dentro de celdas, y los saltos de linea dentro de celdas requieren usar la etiqueta HTML `&lt;br&gt;`. Para tablas mas complejas, considera usar HTML directamente.
+</Callout>
+
+---
+
+## Blockquotes con >
+
+Dejando las tablas a un lado, pasemos a la segunda herramienta protagonista de este modulo: las citas o blockquotes. Las citas se crean anteponiendo el signo **mayor que** (`>`) al inicio de cada linea. A primera vista pueden parecer un recurso simple, pero son extraordinariamente versatiles: se usan para citar texto de otra fuente, destacar informacion importante, mostrar notas, advertencias, e incluso representar conversaciones.
+
+```markdown
+> La imaginacion es mas importante que el conocimiento.
+> El conocimiento es limitado, la imaginacion rodea al mundo.
+>
+> — Albert Einstein
+```
+
+<SyntaxTable entries={[
+  { syntax: "> texto", result: "", description: "Cita basica (blockquote)" },
+  { syntax: "> linea 1\n> linea 2", result: "", description: "Cita de multiples lineas" },
+  { syntax: ">\n> texto", result: "", description: "Linea en blanco dentro de cita" }
+]} />
+
+### Citas de un parrafo
+
+La forma mas sencilla de cita es la de un solo parrafo. Basta con poner `>` al inicio de la linea y escribir el contenido a continuacion. Este formato es perfecto para frases celebres, definiciones rapidas o notas breves.
+
+```markdown
+> En medio de la dificultad reside la oportunidad. — Albert Einstein
+```
+
+### Citas de multiples parrafos
+
+Cuando la cita es mas extensa y abarca varios parrafos, necesitas mantener el signo `>` incluso en las lineas en blanco que separan los parrafos. De lo contrario, Markdown interpretara que la cita termino en la linea vacia y el segundo parrafo aparecera como texto normal fuera de la cita.
+
+```markdown
+> El primer parrafo de la cita explica el contexto
+> y establece la idea principal.
+>
+> El segundo parrafo desarrolla la idea con mas
+> detalle y aporta evidencia.
+```
+
+---
+
+## Citas anidadas
+
+Las citas pueden contener otras citas dentro de si, creando niveles de profundidad que son ideales para representar conversaciones, hilos de respuesta o comentarios sobre una cita original. Para anidar, simplemente agrega signos `>` adicionales: dos para el segundo nivel, tres para el tercero, y asi sucesivamente.
+
+```markdown
+> Esta es una cita original de alguien.
+>
+>> Y esta es una respuesta a esa cita.
+>>
+>>> Y esta es una respuesta a la respuesta.
+```
+
+<SyntaxTable entries={[
+  { syntax: "> texto", result: "", description: "Cita de primer nivel" },
+  { syntax: ">> texto", result: "", description: "Cita anidada (segundo nivel)" },
+  { syntax: ">>> texto", result: "", description: "Cita doblemente anidada (tercer nivel)" }
+]} />
+
+Un uso practico muy comun de las citas anidadas es representar hilos de soporte tecnico o conversaciones en foros, donde cada nivel de anidacion indica una respuesta al mensaje anterior:
+
+```markdown
+> **Usuario:** No puedo instalar el paquete con npm.
+>
+>> **Soporte:** Que version de Node estas usando? Intenta con `npm cache clean --force`.
+>>
+>>> **Usuario:** Uso Node 18. Limpiar la cache funciono, gracias!
+```
+
+---
+
+## Citas con formato
+
+Dentro de una cita puedes usar **cualquier formato** de Markdown: negrita, cursiva, codigo, enlaces, listas e incluso encabezados. Esta flexibilidad convierte a los blockquotes en contenedores versatiles que pueden albergar contenido tan rico como cualquier otra seccion del documento.
+
+```markdown
+> ### Nota importante
+>
+> Este proceso requiere los siguientes pasos:
+>
+> 1. Instalar las **dependencias** con `npm install`
+> 2. Configurar el archivo `.env`
+> 3. Ejecutar `npm run dev`
+>
+> Para mas informacion, consulta la [documentacion oficial](https://ejemplo.com).
+```
+
+Incluso puedes incluir bloques de codigo completos dentro de una cita, lo cual resulta muy util cuando quieres mostrar un ejemplo acompanado de su contexto o explicacion sin que el lector pierda de vista que todo forma parte de una nota destacada:
+
+```markdown
+> Para imprimir en Python, usa la funcion `print()`:
+>
+> ```python
+> print("Hola desde una cita!")
+> ```
+>
+> Esto funciona en **Python 3.x**.
+```
+
+<Callout type="tip" title="Usos creativos de las citas">
+Ademas de citas literales, los blockquotes se usan frecuentemente para: notas y advertencias en documentacion tecnica, resaltar requisitos previos, mostrar la salida esperada de un programa y destacar definiciones o conceptos clave.
+</Callout>
+
+---
+
+## Combinar tablas y citas en un documento
+
+Hasta ahora hemos tratado tablas y citas como herramientas independientes, pero su verdadero poder se revela cuando las combinas en un mismo documento. En la practica, es muy comun que una tabla de datos necesite una nota aclaratoria o que una comparacion requiera citar su fuente. Las citas son el complemento perfecto para las tablas porque aportan contexto sin romper la estructura visual del documento.
+
+Veamos un ejemplo donde una cita introductoria establece el marco temporal de los datos, seguida de la tabla con la informacion y una cita final que indica la fuente:
+
+```markdown
+## Comparativa de frameworks
+
+> **Nota:** Esta comparativa esta basada en datos de 2025.
+> Los resultados pueden variar segun el caso de uso.
+
+| Framework | Lenguaje   | Estrellas GitHub | Uso principal       |
+|:----------|:-----------|:----------------:|:--------------------|
+| React     | JavaScript | 220k+            | Interfaces de usuario |
+| Django    | Python     | 78k+             | Backend web          |
+| Rails     | Ruby       | 55k+             | Aplicaciones web     |
+| Spring    | Java       | 73k+             | Aplicaciones empresariales |
+
+> **Fuente:** Datos recopilados de GitHub y encuestas de
+> Stack Overflow Developer Survey.
+```
+
+Otro patron comun es usar una cita como pie de tabla o para agregar un consejo relacionado con los datos que acabas de presentar:
+
+```markdown
+| Comando           | Descripcion                    |
+|:------------------|:-------------------------------|
+| `git init`        | Inicializa un repositorio      |
+| `git add .`       | Agrega todos los cambios       |
+| `git commit -m`   | Crea un commit con mensaje     |
+| `git push`        | Sube cambios al remoto         |
+
+> **Tip:** Siempre ejecuta `git status` antes de `git commit`
+> para verificar que solo estas incluyendo los archivos deseados.
+```
+
+---
+
+## Resumen de sintaxis
+
+### Tablas
+
+<SyntaxTable entries={[
+  { syntax: "| col1 | col2 |", result: "", description: "Fila de tabla con pipes" },
+  { syntax: "|---|---|", result: "", description: "Separador de encabezado (obligatorio)" },
+  { syntax: "|:---|", result: "", description: "Alineacion izquierda" },
+  { syntax: "|:---:|", result: "", description: "Alineacion centrada" },
+  { syntax: "|---:|", result: "", description: "Alineacion derecha" }
+]} />
+
+### Citas
+
+<SyntaxTable entries={[
+  { syntax: "> texto", result: "", description: "Cita (blockquote)" },
+  { syntax: ">> texto", result: "", description: "Cita anidada" },
+  { syntax: ">>> texto", result: "", description: "Cita doblemente anidada" }
+]} />
+
+---
+
+## Mini ejercicio
+
+Este ejercicio te pide crear un documento que combine todo lo aprendido en el modulo. Trabajaras con tablas, citas y formato enriquecido en un solo documento cohesivo.
+
+### Parte 1: Tabla comparativa
+
+Crea una tabla que compare **al menos 4 lenguajes de programacion** con las siguientes columnas:
+
+- Nombre del lenguaje (alineado a la izquierda)
+- Tipo (compilado/interpretado, alineado al centro)
+- Ano de creacion (alineado a la derecha)
+- Uso principal (alineado a la izquierda)
+
+Aqui tienes un ejemplo de como empezar la tabla para que veas la estructura esperada:
+
+```markdown
+| Lenguaje   | Tipo          | Ano  | Uso principal              |
+|:-----------|:-------------:|-----:|:---------------------------|
+| Python     | Interpretado  | 1991 | IA, ciencia de datos, web  |
+| C          | Compilado     | 1972 | Sistemas operativos        |
+| ...        | ...           | ...  | ...                        |
+```
+
+### Parte 2: Cita famosa formateada
+
+Elige una cita famosa sobre tecnologia o programacion y presentala con formato enriquecido. El objetivo es practicar la combinacion de blockquotes con formato Markdown para crear una cita visualmente atractiva.
+
+1. Usa un blockquote (`>`) para la cita
+2. Pon el texto principal en **cursiva**
+3. Pon el nombre del autor en **negrita**
+4. Agrega una cita anidada (`>>`) con un breve comentario tuyo sobre la cita
+
+Ejemplo de estructura:
+
+```markdown
+> *Cualquier tonto puede escribir codigo que una computadora
+> puede entender. Los buenos programadores escriben codigo
+> que los humanos pueden entender.*
+>
+> — **Martin Fowler**
+>
+>> Este principio me recuerda la importancia de escribir
+>> codigo limpio y documentado.
+```
+
+### Parte 3: Combinacion
+
+Finalmente, agrega una cita antes o despues de tu tabla que sirva como nota o fuente de informacion. Esto te dara practica con el patron de tabla + contexto que vimos en la seccion de combinar tablas y citas.
+
+<Callout type="tip" title="Consejo para el ejercicio">
+Asegurate de que la fila de separacion de tu tabla tenga al menos tres guiones por columna. Prueba diferentes alineaciones para ver como afectan la presentacion final del documento.
+</Callout>

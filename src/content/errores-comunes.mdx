@@ -1,0 +1,508 @@
+import Callout from '../components/Callout.astro';
+import SyntaxTable from '../components/SyntaxTable.astro';
+import CommandTable from '../components/CommandTable.astro';
+
+# Errores Comunes y Como Evitarlos
+
+Incluso los usuarios experimentados cometen estos errores. Esta guia recoge los 12 problemas mas frecuentes en Markdown y Obsidian, con ejemplos claros de lo incorrecto y lo correcto. Pero mas que un catalogo de fallos, piensa en esta pagina como los consejos de alguien que ya paso por esos mismos tropiezos y quiere ahorrarte la frustracion. Cada error viene acompanado de la razon por la que ocurre, para que no solo lo corrijas sino que entiendas la logica detras y dejes de cometerlo.
+
+<Callout type="tip" title="Como usar esta guia">
+Revisa cada error, compara el codigo incorrecto con el correcto, y practica la version correcta en tu editor. La mayoria de errores se evitan con habitos simples.
+</Callout>
+
+---
+
+## Errores de Markdown
+
+Los primeros 7 errores se aplican a Markdown en general, sin importar si trabajas en Obsidian, GitHub, Positron o cualquier otro editor. Son errores de sintaxis que provienen casi siempre de la misma causa: Markdown parece tan simple que asumimos que "mas o menos" esta bien es suficiente. Pero los procesadores de Markdown son literales: un espacio de mas o de menos puede cambiar completamente el resultado.
+
+### Error 1: Olvidar la linea en blanco antes de listas
+
+Este es probablemente el error numero uno entre principiantes, y es comprensible: en tu mente el texto y la lista estan claramente separados, asi que asumes que el procesador tambien los vera asi. Pero Markdown necesita esa linea en blanco como senal explicita de que un nuevo tipo de elemento comienza. Sin ella, muchos procesadores interpretan los guiones como parte del parrafo anterior en lugar de como items de lista.
+
+**Incorrecto:**
+
+```markdown
+Estos son los ingredientes:
+- Harina
+- Azucar
+- Huevos
+```
+
+**Correcto:**
+
+```markdown
+Estos son los ingredientes:
+
+- Harina
+- Azucar
+- Huevos
+```
+
+<Callout type="warning" title="Regla de oro">
+Siempre deja una linea en blanco antes de listas, bloques de codigo, tablas y citas. Es la forma mas segura de evitar problemas de renderizado.
+</Callout>
+
+<SyntaxTable entries={[
+  { syntax: "Texto\\n- item", result: "Puede no renderizarse como lista", description: "Sin linea en blanco (incorrecto)" },
+  { syntax: "Texto\\n\\n- item", result: "Lista renderizada correctamente", description: "Con linea en blanco (correcto)" }
+]} />
+
+---
+
+### Error 2: No dejar espacio despues del # en encabezados
+
+Este error es sutil porque en algunos editores el encabezado parece renderizarse bien incluso sin el espacio. Pero segun la especificacion de Markdown, el espacio despues del `#` es obligatorio. Sin el, la mayoria de procesadores interpreta `#Titulo` como texto plano que empieza con una almohadilla, no como un encabezado. Es un habito pequeno pero importante de desarrollar desde el principio.
+
+**Incorrecto:**
+
+```markdown
+#Titulo sin espacio
+##Subtitulo sin espacio
+```
+
+**Correcto:**
+
+```markdown
+# Titulo con espacio
+## Subtitulo con espacio
+```
+
+<SyntaxTable entries={[
+  { syntax: "#Texto", result: "#Texto (texto plano)", description: "Sin espacio (incorrecto)" },
+  { syntax: "# Texto", result: "<h1>Texto</h1>", description: "Con espacio (correcto)" }
+]} />
+
+---
+
+### Error 3: Olvidar cerrar negrita o cursiva
+
+Los marcadores de enfasis funcionan en parejas: uno abre y otro cierra. Cuando olvidas el marcador de cierre, el formato se "desborda" y se aplica a todo el texto que viene despues, a veces hasta el final del documento. Es uno de esos errores que producen un efecto desproporcionadamente grande para algo tan pequeno, y puede ser dificil de detectar en documentos largos porque el problema aparece lejos del punto donde se origino.
+
+**Incorrecto:**
+
+```markdown
+Este texto tiene **negrita que nunca se cierra y todo
+el resto del documento queda en negrita.
+
+Y tambien *cursiva sin cerrar que afecta todo.
+```
+
+**Correcto:**
+
+```markdown
+Este texto tiene **negrita que se cierra** correctamente.
+
+Y tambien *cursiva que se cierra* sin problemas.
+```
+
+<Callout type="tip" title="Truco practico">
+Escribe siempre los dos marcadores primero (`****`) y luego posiciona el cursor en medio para escribir el texto. Asi nunca olvidaras cerrarlos.
+</Callout>
+
+---
+
+### Error 4: Indentacion incorrecta en listas anidadas
+
+Las listas anidadas son donde la indentacion deja de ser cosmetica y se vuelve funcional. Cada nivel de anidacion requiere una cantidad precisa de espacios (generalmente 2 o 4, dependiendo del procesador), y si te quedas corto o te pasas, los items aparecen en el nivel equivocado. Este error es especialmente traicionero porque en el editor de texto plano la diferencia entre 1 y 2 espacios es casi invisible, pero el resultado renderizado es completamente distinto.
+
+**Incorrecto:**
+
+```markdown
+- Elemento padre
+- Esto deberia ser hijo pero no tiene indentacion
+ - Esto tiene solo 1 espacio
+```
+
+**Correcto:**
+
+```markdown
+- Elemento padre
+  - Elemento hijo (2 espacios)
+    - Elemento nieto (4 espacios)
+```
+
+Para listas ordenadas, la indentacion requiere un cuidado adicional porque necesitas alinear el texto con el contenido del item padre, no con el numero.
+
+**Incorrecto:**
+
+```markdown
+1. Primer paso
+2. Segundo paso
+  1. Sub-paso (indentacion insuficiente)
+```
+
+**Correcto:**
+
+```markdown
+1. Primer paso
+2. Segundo paso
+   1. Sub-paso (3 espacios para alinear con el texto)
+   2. Otro sub-paso
+```
+
+<SyntaxTable entries={[
+  { syntax: "- padre\\n- hijo", result: "Dos elementos al mismo nivel", description: "Sin indentacion (incorrecto)" },
+  { syntax: "- padre\\n  - hijo", result: "Lista anidada correcta", description: "Con 2 espacios (correcto)" },
+  { syntax: "1. paso\\n   1. sub", result: "Lista ordenada anidada", description: "Con 3 espacios (correcto)" }
+]} />
+
+---
+
+### Error 5: Confundir la sintaxis de enlaces e imagenes
+
+La sintaxis de enlaces e imagenes en Markdown es intencionalmente similar: ambas usan corchetes y parentesis. La unica diferencia es el signo `!` al inicio de las imagenes. Esta similitud es elegante desde el punto de vista del diseno del lenguaje, pero en la practica genera confusiones constantes, sobre todo cuando escribes rapido. El resultado es que insertas un enlace donde querias una imagen (el lector ve un link de texto en lugar de la foto) o una imagen donde querias un enlace (el navegador intenta cargar una URL como si fuera un archivo de imagen).
+
+**Incorrecto:**
+
+```markdown
+<!-- Queria una imagen pero escribio un enlace -->
+[Mi foto de perfil](foto.jpg)
+
+<!-- Queria un enlace pero escribio una imagen -->
+![Visita Google](https://google.com)
+```
+
+**Correcto:**
+
+```markdown
+<!-- Imagen: empieza con ! -->
+![Mi foto de perfil](foto.jpg)
+
+<!-- Enlace: sin ! -->
+[Visita Google](https://google.com)
+```
+
+<Callout type="info" title="Regla mnemotecnica">
+Piensa en el signo `!` como "mira!" (es visual, es una imagen). Si no tiene `!`, es un enlace de texto.
+</Callout>
+
+<SyntaxTable entries={[
+  { syntax: "[texto](url)", result: "<a href='url'>texto</a>", description: "Enlace" },
+  { syntax: "![texto](url)", result: "<img src='url' alt='texto'>", description: "Imagen" }
+]} />
+
+---
+
+### Error 6: No escapar caracteres especiales
+
+Markdown reserva ciertos caracteres para su propia sintaxis: asteriscos para enfasis, corchetes para enlaces, almohadillas para encabezados, y varios mas. Cuando necesitas mostrar estos caracteres literalmente en tu texto (por ejemplo, al escribir una ecuacion matematica o un precio), debes "escaparlos" con una barra invertida. Si no lo haces, Markdown intenta interpretarlos como formato, lo que produce resultados inesperados. Este error es particularmente comun en documentacion tecnica donde los asteriscos y otros simbolos aparecen frecuentemente.
+
+**Incorrecto:**
+
+```markdown
+El precio es 3 * 4 = 12 dolares.
+```
+
+Esto podria convertir el texto entre asteriscos en cursiva inesperadamente.
+
+**Correcto:**
+
+```markdown
+El precio es 3 \* 4 = 12 dolares.
+```
+
+<SyntaxTable entries={[
+  { syntax: "\\*", result: "*", description: "Asterisco" },
+  { syntax: "\\_", result: "_", description: "Guion bajo" },
+  { syntax: "\\#", result: "#", description: "Almohadilla" },
+  { syntax: "\\[", result: "[", description: "Corchete" },
+  { syntax: "\\|", result: "|", description: "Pipe (para tablas)" },
+  { syntax: "\\`", result: "`", description: "Backtick" }
+]} />
+
+---
+
+### Error 7: Tablas desalineadas o mal formateadas
+
+Las tablas son probablemente el elemento de Markdown mas sensible a errores de formato. Necesitan una estructura precisa con pipes (`|`) y guiones (`-`), y el numero de columnas debe ser consistente en cada fila. Los errores mas comunes son olvidar el pipe del final, no tener suficientes columnas en la fila de separacion, o tener un numero diferente de columnas entre filas. Cualquiera de estos problemas rompe la tabla por completo, y a veces el resultado roto es dificil de diagnosticar porque el procesador simplemente muestra texto plano sin indicar donde esta el error.
+
+**Incorrecto:**
+
+```markdown
+|Nombre|Edad|Ciudad
+|---|---|---
+|Ana|28|Madrid
+```
+
+Falta el pipe final y la fila de separacion esta incompleta.
+
+**Tambien incorrecto:**
+
+```markdown
+| Nombre | Edad |
+|---|
+| Ana | 28 |
+```
+
+El numero de columnas en el separador no coincide con el encabezado.
+
+**Correcto:**
+
+```markdown
+| Nombre | Edad | Ciudad    |
+|--------|------|-----------|
+| Ana    | 28   | Madrid    |
+| Carlos | 35   | Barcelona |
+```
+
+<Callout type="tip" title="Consejo">
+No necesitas alinear visualmente las columnas para que funcione, pero hacerlo mejora la legibilidad del codigo fuente.
+</Callout>
+
+---
+
+## Errores de Obsidian
+
+Los siguientes 5 errores son especificos de Obsidian. A diferencia de los errores de Markdown puro, estos no son errores de sintaxis sino errores de flujo de trabajo: formas de usar la herramienta que, aunque no producen un error visible inmediato, erosionan gradualmente la utilidad de tu vault. Son mas sutiles y por eso mas peligrosos; a menudo no te das cuenta del problema hasta que tu vault ha crecido lo suficiente como para que corregirlo sea costoso.
+
+### Error 8: Confundir wikilinks con enlaces Markdown
+
+Obsidian soporta dos tipos de enlace, y cada uno tiene un proposito claro. Los wikilinks (`[[nota]]`) son para conectar notas dentro de tu vault; los enlaces Markdown (`[texto](url)`) son para apuntar a recursos externos como sitios web. Mezclarlos no solo crea inconsistencias, sino que puede generar enlaces que no funcionan: un wikilink que apunta a una URL externa no se resolvera correctamente, y un enlace Markdown a una nota interna no se actualizara si renombras esa nota.
+
+**Incorrecto:**
+
+```markdown
+<!-- Usar enlace Markdown para una nota interna del vault -->
+Revisa mis [notas de Python](notas-de-python.md)
+
+<!-- Usar wikilink para un sitio web externo -->
+Visita [[https://python.org]] para mas informacion
+```
+
+**Correcto:**
+
+```markdown
+<!-- Wikilink para notas internas del vault -->
+Revisa mis [[notas de Python]]
+
+<!-- Enlace Markdown para URLs externas -->
+Visita [python.org](https://python.org) para mas informacion
+```
+
+<SyntaxTable entries={[
+  { syntax: "[[nota]]", result: "Enlace interno a nota", description: "Wikilink: para notas dentro del vault" },
+  { syntax: "[[nota|alias]]", result: "Enlace interno con texto personalizado", description: "Wikilink con alias" },
+  { syntax: "[texto](url)", result: "Enlace a URL externa", description: "Enlace Markdown: para sitios web" }
+]} />
+
+<Callout type="info" title="Regla simple">
+Dentro del vault usa wikilinks (`[[nota]]`). Fuera del vault (sitios web) usa enlaces Markdown (`[texto](url)`).
+</Callout>
+
+---
+
+### Error 9: Romper enlaces al renombrar archivos manualmente
+
+Este error nace de un habito que funciona perfectamente fuera de Obsidian pero que dentro de el es destructivo. Cuando renombras un archivo desde el explorador de tu sistema operativo, Obsidian no se entera del cambio y todos los wikilinks que apuntaban al nombre anterior se rompen silenciosamente. No hay aviso, no hay error visible: simplemente tienes enlaces muertos que apuntan a notas que "ya no existen". Lo insidioso es que puedes no notarlo hasta semanas despues, cuando intentas seguir un enlace y te encuentras con el vacio.
+
+**Incorrecto:**
+
+1. Crear una nota llamada `receta-pasta.md`
+2. Enlazarla desde 5 notas: `[[receta-pasta]]`
+3. Renombrar el archivo a `pasta-carbonara.md` desde el explorador del sistema
+4. Resultado: 5 enlaces rotos que apuntan a una nota que ya no existe
+
+**Correcto:**
+
+1. Renombrar siempre desde **dentro de Obsidian**: clic derecho sobre la nota > "Rename" (o F2)
+2. Obsidian actualiza automaticamente **todos** los wikilinks que apuntan a esa nota
+
+<Callout type="warning" title="Regla importante">
+Nunca renombres ni muevas archivos del vault fuera de Obsidian. Usa siempre las funciones de renombrar y mover de Obsidian para mantener los enlaces intactos.
+</Callout>
+
+---
+
+### Error 10: No usar backlinks — crear notas aisladas sin conectar
+
+Este es menos un error tecnico y mas un error filosofico en el uso de Obsidian. La herramienta esta disenada fundamentalmente alrededor de la idea de que el conocimiento se enriquece cuando se conecta. Crear notas sin enlazarlas entre si es como tener piezas de un rompecabezas en cajas separadas: cada pieza tiene valor, pero el valor real emerge cuando las unes. Si tu graph view muestra un monton de puntos sueltos sin lineas que los conecten, estas usando Obsidian como un bloc de notas comun y corriente, y te estas perdiendo su verdadero potencial.
+
+**Incorrecto:**
+
+```markdown
+<!-- nota: javascript.md -->
+# JavaScript
+JavaScript es un lenguaje de programacion...
+
+<!-- nota: react.md -->
+# React
+React es una libreria para interfaces de usuario...
+
+<!-- nota: proyectos.md -->
+# Mis Proyectos
+Tengo un proyecto con React y otro con JavaScript...
+```
+
+Tres notas que hablan de temas relacionados pero no se enlazan entre si.
+
+**Correcto:**
+
+```markdown
+<!-- nota: javascript.md -->
+# JavaScript
+JavaScript es un lenguaje de programacion...
+Se usa en frameworks como [[React]] y [[Vue]].
+
+<!-- nota: react.md -->
+# React
+React es una libreria de [[JavaScript]] para interfaces de usuario...
+
+<!-- nota: proyectos.md -->
+# Mis Proyectos
+Tengo un proyecto con [[React]] y otro con [[JavaScript]] puro.
+```
+
+<Callout type="tip" title="Habito recomendado">
+Cada vez que crees una nota, preguntate: "Que notas existentes se relacionan con esta?" y agrega al menos 2 wikilinks. Revisa el graph view periodicamente para detectar notas aisladas.
+</Callout>
+
+---
+
+### Error 11: Exceso de estructura — crear demasiadas carpetas al inicio
+
+La tentacion de crear una taxonomia perfecta de carpetas antes de tener una sola nota es enorme, y casi todos los principiantes caen en ella. El problema es que cuando planificas una estructura de carpetas sin contenido, estas adivinando como organizaras informacion que aun no existe. Invariablemente, la realidad de tus notas no se ajustara a las categorias que imaginaste, y terminaras con carpetas vacias, notas mal ubicadas, y la paralisis de no saber donde poner algo nuevo. En Obsidian, los wikilinks y los tags son organizadores mucho mas poderosos y flexibles que las carpetas.
+
+**Incorrecto:**
+
+```markdown
+Mi-Vault/
+  Trabajo/
+    Proyectos/
+      Activos/
+        Proyecto-A/
+          Notas/
+          Reuniones/
+        Proyecto-B/
+          Notas/
+          Reuniones/
+      Archivados/
+    Reuniones/
+      2025/
+        Enero/
+        Febrero/
+  Personal/
+    Hobbies/
+    Finanzas/
+    Salud/
+  Aprendizaje/
+    Cursos/
+    Libros/
+    Articulos/
+```
+
+Demasiada estructura con 0 notas escritas.
+
+**Correcto (al inicio):**
+
+```markdown
+Mi-Vault/
+  _templates/
+  diario/
+  notas/
+  inbox.md
+```
+
+<Callout type="warning" title="YAGNI: You Ain't Gonna Need It">
+Empieza con una estructura minima (3-4 carpetas maximo) y deja que crezca organicamente. Los wikilinks y tags son mejores organizadores que las carpetas. Crea carpetas nuevas solo cuando realmente las necesites.
+</Callout>
+
+---
+
+### Error 12: Olvidar el frontmatter YAML — cerrar los tres guiones
+
+El frontmatter YAML es poderoso pero implacable: debe estar al inicio exacto del archivo, y debe abrirse y cerrarse con `---`. Olvidar el cierre es el error mas comun, y sus consecuencias son dramaticas: todo el contenido de la nota se interpreta como YAML en lugar de Markdown, lo que hace que nada se renderice correctamente. El segundo error mas comun es colocar el frontmatter en cualquier parte que no sea el inicio absoluto del archivo, lo cual hace que Obsidian lo ignore completamente y lo muestre como texto plano.
+
+**Incorrecto:**
+
+```markdown
+---
+titulo: Mi nota
+tags: [python, aprendizaje]
+
+# Contenido de la nota
+```
+
+Falta el cierre `---`. Todo el contenido se interpreta como YAML y la nota se rompe.
+
+**Tambien incorrecto:**
+
+```markdown
+# Mi nota
+
+---
+titulo: Mi nota
+tags: [python, aprendizaje]
+---
+```
+
+El frontmatter no esta al inicio del archivo. Obsidian no lo reconoce como propiedades.
+
+**Correcto:**
+
+```markdown
+---
+titulo: Mi nota
+tags:
+  - python
+  - aprendizaje
+fecha: 2026-03-24
+estado: borrador
+---
+
+# Contenido de la nota
+
+Aqui va el contenido despues del frontmatter cerrado.
+```
+
+<SyntaxTable entries={[
+  { syntax: "--- (al inicio, sin cerrar)", result: "Nota rota", description: "Frontmatter sin cerrar (incorrecto)" },
+  { syntax: "--- (en medio del archivo)", result: "No reconocido", description: "Frontmatter fuera de posicion (incorrecto)" },
+  { syntax: "---\\n...contenido...\\n---", result: "Propiedades detectadas", description: "Frontmatter al inicio y cerrado (correcto)" }
+]} />
+
+---
+
+## Resumen: Lista de verificacion
+
+Antes de publicar cualquier documento o considerar una nota terminada, revisa estos puntos. Con el tiempo estos chequeos se volveran automaticos, pero al principio es buena idea repasar la lista de forma consciente hasta que los buenos habitos se internalicen.
+
+**Markdown:**
+
+```markdown
+- [ ] Lineas en blanco antes de listas, tablas, citas y bloques de codigo
+- [ ] Espacio despues de cada # en encabezados
+- [ ] Todos los marcadores de enfasis estan cerrados
+- [ ] Listas anidadas con indentacion correcta (2-4 espacios)
+- [ ] Imagenes con ! y enlaces sin !
+- [ ] Caracteres especiales escapados con \
+- [ ] Tablas con separador y columnas consistentes
+```
+
+**Obsidian:**
+
+```markdown
+- [ ] Wikilinks para notas internas, enlaces Markdown para URLs externas
+- [ ] Archivos renombrados desde dentro de Obsidian (nunca desde el explorador del sistema)
+- [ ] Cada nota nueva tiene al menos 2 wikilinks a notas existentes
+- [ ] Estructura de carpetas simple (no crear carpetas vacias "por si acaso")
+- [ ] Frontmatter YAML al inicio del archivo, abierto y cerrado con ---
+```
+
+<Callout type="tip" title="Prevencion automatica">
+En Markdown, usa un linter como **markdownlint** para detectar errores de formato. En Obsidian, el plugin **Linter** hace lo mismo dentro de tu vault y puede corregir automaticamente muchos de estos problemas.
+</Callout>
+
+---
+
+## Herramientas recomendadas
+
+Estos son los aliados que te ayudaran a detectar y prevenir los errores descritos en esta guia. No necesitas usar todos desde el primer dia; empieza con uno o dos y ve incorporando mas a medida que tu flujo de trabajo lo pida.
+
+<CommandTable commands={[
+  { command: "markdownlint", description: "Linter que detecta errores de formato Markdown en tiempo real" },
+  { command: "Prettier", description: "Formateador automatico que corrige espaciado y alineacion" },
+  { command: "Obsidian Linter (plugin)", description: "Linter integrado en Obsidian que corrige formato al guardar" },
+  { command: "Obsidian Graph View", description: "Usa el graph view para detectar notas aisladas sin conexiones" },
+  { command: "Obsidian Backlinks Panel", description: "Revisa los backlinks para descubrir conexiones faltantes" }
+]} />
